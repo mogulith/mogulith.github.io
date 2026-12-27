@@ -1,0 +1,51 @@
+rank,product,address,first_screen,headline,box_text,ready_examples,next_after_main_button,notes
+1,ChatGPT,chatgpt.com,box,Where should we begin?,Ask ChatGPT,"""What can you do?"" (asks about the product, not a task)",,"States: ""By using it, you agree to our Terms"""
+2,Gemini,gemini.google.com,box,"Happy holidays! (first load); Hi, I'm Gemini. Where should we start? (later load)",Ask Gemini,"""Celebrate with images"" faded in",,Greeting changes between loads
+3,Claude,claude.ai,account,Question what's next,,,,
+4,Canva,canva.com,pitch,What will you design today?,,,sign-up,Button: Start designing
+5,DeepSeek,deepseek.com,box,Into the Unknown,"Ask anything, explore together",none,,
+6,Grok,grok.com,box,What's on the agenda today?,"Ask, create images, or build anything...",none,,States that messaging means agreeing to terms
+7,Notion,notion.so,pitch,A shared brain for your team and agents.,,,sign-up,Button: Get Notion free
+8,Character.ai,character.ai,account,Get access to 10M+ Characters,,,,
+9,Gemini Notebook,notebook.google,pitch,Turn your files into Slide Decks,,,sign-in,Rotating headline. Next page is a second pitch whose only main button is Sign in
+10,Doubao,doubao.com,blocked,,,,, Region notice: log in or use Dola
+11,Google AI Studio,aistudio.google.com,pitch,"Try, build and ship with Google's latest AI models",,,sign-in,
+12,Perplexity,perplexity.ai,box,What do you want to know?,Type / for search modes,none,,
+13,Magnific (Freepik),freepik.com,pitch,The creative platform to direct your best work,,,sign-up,Address forwards to magnific.com
+14,Lovable,lovable.dev,box,Build something Lovable,Ask Lovable to create a blog about... / a landing page for my.. (types itself),typed hint only,,
+15,Figma,figma.com,pitch,"Self-typing sample, e.g. Make a clock with a shader background",,,sign-up,Looks like a prompt box but cannot be typed in; destination read from the button's link
+16,Copilot,copilot.microsoft.com,account,Sign into Copilot,,,,
+17,Quark,quark.cn,pitch,"夸克·更强大的AI浏览器 (Quark, a more powerful AI browser)",,,download,
+18,Google Labs,labs.google,pitch,Google Flow Music,,,second pitch,"Rotating carousel; Try it now leads to flowmusic.app, another pitch with Get started"
+19,Suno,suno.com,box,Make any song you can imagine,Chat to make music,none,,A sign-up pop-up covers the box within seconds; it can be closed
+20,remove.bg,remove.bg,upload,Online Background Remover,,,needs your file,Forwards to Canva since 1 December 2026
+21,Kimi,kimi.com,box,KIMI,"Ask anything, or task an agent...","category chips only (Slides, Docs, Sheets...)",,
+22,CapCut,capcut.com,pitch,AI-Powered Photo & Video Editor for Everyone,,,sign-in,Destination read from the button's link
+23,Superhuman,superhuman.com,pitch,"Superpowers, everywhere you work",,,sign-in,
+24,Qwen,qwen.ai,box,"Ask Qwen, Know More","Qwenに質問して (Japanese: ask Qwen, seen on an English page)",category chips only,,
+25,ElevenLabs,elevenlabs.io,pitch,Bringing technology to life,,,sign-up,Button itself says Sign up; not clicked
+26,Arena,lmarena.ai,box,"Every AI, one app",Ask anything...,Create a landing page; Make a game; Build a 3D scene,,
+27,QuillBot,quillbot.com,box,Create something great today,"Write, paste, upload, or start with an action below",Create a pitch deck for a SaaS...; Create a resume for a business internship...; Create an Instagram post announcing a...,,
+28,Higgsfield,higgsfield.ai,gallery,Christmas sale up to 70% off (largest words in view),,,not tested,Sale banner over a gallery; button: Get started
+29,Hugging Face,huggingface.co,pitch,The AI community building the future.,,,"directory of apps, no account asked",Button: Explore AI Apps
+30,TurboScribe,turboscribe.ai,pitch,Unlimited audio & video transcription,,,sign-up,Main button carries the Google sign-up; not clicked
+31,Meta AI,meta.ai,box,"Meta AI, the personal assistant that helps you shop",Ask Meta AI anything...,none,,Last words of headline rotate
+32,Emochi,emochi.com,gallery,Anything can happen next.,,,not tested,
+33,Z.ai,chat.z.ai,box,Create anything you can imagine,Send a Message,"category tiles only (Writing, Heatmap, PPT, Sites)",,Tiles read from page text; did not finish fading in on screen
+34,Gamma,gamma.app,pitch,Visual storytelling without limits.,,,sign-up,
+35,Cursor,cursor.com,pitch,Cursor is now Grok Build.,,,download,
+36,Photoroom,photoroom.com,pitch,Sell at first sight,,,sign-up,Opens the app with a sign-up pop-up on top
+37,Duck.ai,duck.ai,box,"Duck.ai, by DuckDuckGo",Ask anything privately,Create & Edit Images (category),,
+38,Manus,manus.im,box,What can I do for you?,Assign a task or ask anything,"category chips only (Create slides, Build website...)",,
+39,ZeroGPT,zerogpt.com,box,"Trusted GPT-6, ChatGPT and AI Detector tool by ZeroGPT",Enter text to check for AI and ChatGPT Plagiarism,says exactly what to put in,,
+40,OpenRouter,openrouter.ai,pitch,The future is multi-model,,,sign-in,Button: Get API key
+41,Picsart,picsart.com,box,Make the work you want to share,Describe what you want to create...,"""Inspire me"" button",,A sale pop-up covers the page first; the box sits low in the window
+42,SeaArt,seaart.ai,box,All-in-One AI Creation Platform & Community,What do you want to create?,none,,"Read from page text, no picture kept"
+43,Venice,venice.ai,box,Ask anything,Ask me anything privately...,category chips only,,
+44,Google Antigravity,antigravity.google,pitch,The agent-first platform for how you build and work,,,download,Second button: Open web app
+45,Adot,adot.ai,box,무엇이 궁금하세요? (What would you like to know?),에이닷올에게 물어보세요 (Ask Adot All),"Six full example questions, e.g. write a year-end card to people I'm grateful to; which days are holidays in 2027",,
+46,Base44,base44.com,box,Every builder needs a base,I want to build a mobile... (types itself),typed hint only,,Only the top edge of the box is in view
+47,OpenEvidence,openevidence.com,box,OpenEvidence,"Types full clinical questions, e.g. Normal pap HPV 18 ...",typed full questions for its own users,,
+48,Replit,replit.com,box,What will you build?,Make a la... (types itself),Fitness app onboarding wireframe; Beginner running tracker; Wellness journal,,
+49,Kling AI,klingai.com,pitch,Kling 4.5 Preview Now Available,,,a prompt box (sending not tested),
+50,Genspark,genspark.ai,box,Genspark AI Workspace 6.0,"Ask anything, create anything",category chips only,,

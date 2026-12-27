@@ -1,0 +1,36 @@
+/* The count of 50 AI products. Everything else comes from site.css. */
+.s50{padding-block:clamp(36px,5vw,72px) var(--pad)}
+.s50 h1{max-width:13em}.s50 h1+.lead{max-width:41em;margin-top:24px}
+.s50 section{margin-top:clamp(64px,7vw,104px)}.s50 .map{margin-top:clamp(36px,4vw,56px)}
+.s50 h2{font-size:clamp(27px,2.5vw,36px)}
+.s50 .body{max-width:41em;margin-top:18px;color:var(--soft)}
+.s-top{margin-left:auto;font-size:15px;text-underline-offset:3px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 18px;min-height:48px;font-size:17px;cursor:pointer}.tabs button:hover{border-color:var(--ink)}
+.tabs b{font-weight:660}.tabs [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:18px}
+.cells li{display:grid;place-items:center;min-height:68px;padding:6px;border-radius:10px;background:var(--wash);color:#75706c;font-size:15px;font-weight:560;line-height:1.1;letter-spacing:-.015em;text-align:center;overflow-wrap:anywhere;transition:background .25s,color .25s}
+.cells .on,html:not(.js) .cells [data-k~=box]{background:var(--ink);color:#fff}
+.map .say{max-width:41em;margin-top:20px;min-height:3.1em}
+html:not(.js) .tabs button{border-color:transparent;background:none;color:var(--ink);padding-left:0}
+.nine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px;margin-top:28px}
+.nine img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px #00000014}.nine span{display:block;margin-top:8px;font-size:15px;color:var(--soft)}
+.give{background:var(--wash);border-radius:18px;padding:clamp(26px,3vw,44px)}.give p{font-size:clamp(28px,2.8vw,42px);font-weight:640;letter-spacing:-.035em;line-height:1.16}.give i{font-style:normal;color:#75706c}.give small{display:block;margin-top:22px;font-size:15px;line-height:1.5;color:var(--soft)}
+.tab{margin-top:28px;border-top:1px solid var(--ink)}
+.tab table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.4}
+.tab th,.tab td{text-align:left;vertical-align:top;padding:13px 18px 13px 0;border-bottom:1px solid var(--line);font-weight:400}
+.tab tbody th{font-weight:620}.tab thead th{font-size:15px;color:var(--soft)}.rk{width:4.2em;color:var(--soft);font-variant-numeric:tabular-nums}
+.tab tbody th{width:22%}.tab td:nth-child(3){width:28%;color:var(--soft)}
+.tab q{quotes:"“" "”"}.tab q b{font-weight:660}.tab small{font-size:15px;color:var(--soft)}.tab small::before{content:"("}.tab small::after{content:")"}
+.tk{display:block;color:var(--ink);font-weight:560}
+.how dl{margin:24px 0 0}.how dl div{display:grid;grid-template-columns:11em minmax(0,41em);gap:4px 24px;padding:16px 0;border-top:1px solid var(--line)}.how dt{font-weight:620}.how dd{margin:0;color:var(--soft)}
+@media(max-width:1000px){.cells{grid-template-columns:repeat(5,minmax(0,1fr))}.s50 .two{grid-template-columns:1fr}}
+@media(max-width:640px){
+ .cells{grid-template-columns:repeat(3,minmax(0,1fr))}.cells li{min-height:52px}
+ .tabs button{width:100%;text-align:left}.nine{grid-template-columns:1fr;gap:18px}
+ .tab thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .tab table,.tab tbody{display:block}.tab tr{display:grid;grid-template-columns:2.4em minmax(0,1fr);padding:14px 0;border-bottom:1px solid var(--line)}
+ .tab tbody th,.tab td,.tab td:nth-child(3),.rk{display:block;width:auto;border:0;padding:0}.tab td:nth-child(n+3){grid-column:2;margin-top:3px}
+ .how dl div{grid-template-columns:1fr}
+}
+.nine li{position:relative}.nine .cur{font-style:normal;left:48%;top:30px}.nine .cur p{white-space:nowrap;max-width:none}
