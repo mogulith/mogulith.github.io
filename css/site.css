@@ -1,0 +1,27 @@
+/* Mogulith. Change the brand here: --hot is the main colour, the mark is the #mark symbol in index.html. */
+@font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light;--hot:#ff4a1c;--hot-deep:#d93208;--ink:#12100f;--paper:#fff;--wash:#f3f1f0;--soft:#5c5653;--line:#d9d4d1;
+ --gut:clamp(20px,5vw,72px);--side:max(var(--gut),calc(50vw - 780px));--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.in{width:min(1560px,100% - 2*var(--gut));margin-inline:auto}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+h1,h2{font-weight:860;font-stretch:114%;letter-spacing:-.045em;line-height:.95}
+h1{font-size:clamp(43px,6.5vw,104px)}
+h2{font-size:clamp(38px,5.6vw,88px)}
+h3{font-size:clamp(21px,1.7vw,26px);font-weight:760;font-stretch:106%;letter-spacing:-.022em;line-height:1.15}
+.lead{font-size:clamp(19px,1.55vw,23px);line-height:1.42}
+.soft{color:var(--soft)}
+.sec{padding-block:clamp(80px,9.5vw,160px)}
+.hot{background:var(--hot)}.dark{background:var(--ink);color:#fff}.wash{background:var(--wash)}
+a{color:inherit}
+button,input{font:inherit;color:inherit;border-radius:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+/* .btn is the one main button. .btn.alt sits on dark. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:0 28px;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:18px;letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:background .25s,color .25s,transform .25s var(--ease)}
+.btn:hover{background:#fff;color:var(--ink)}.btn:active{transform:translateY(2px)}
+.btn.alt{background:var(--hot);color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-delay:0s!important;transition-duration:.01ms!important}}

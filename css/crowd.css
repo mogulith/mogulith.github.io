@@ -1,0 +1,16 @@
+/* The opening scene. Put class="cr-scene" on the element in the HTML so the still shows before any JavaScript.
+   The live canvas covers the still with an identical first frame, so nothing jumps.
+   Two framings: wide, and upright (width up to height). js/crowd.js uses the same rule. */
+.cr-scene{position:absolute;inset:0;overflow:hidden;background:var(--hot,#ff4a1c);container-type:size;isolation:isolate;z-index:0;pointer-events:none}
+.cr-scene::before,.cr-scene::after{content:"";position:absolute;inset:0;background:url(../img/crowd-lost-wide.webp) 72% 0/auto 100% no-repeat}
+.cr-scene::after{background-image:none;opacity:0;transition:opacity .7s var(--ease,ease)}
+.cr-scene.cr-fixed::after{background-image:url(../img/crowd-fixed-wide.webp);opacity:1}
+@container (max-aspect-ratio:1/1){
+  .cr-scene::before{background-image:url(../img/crowd-lost-phone.webp);background-position:49% 0}
+  .cr-scene::after{background-position:49% 0}
+  .cr-scene.cr-fixed::after{background-image:url(../img/crowd-fixed-phone.webp)}
+}
+.cr-canvas{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;opacity:0;transition:opacity .4s linear}
+.cr-live .cr-canvas{opacity:1}
+/* Once the live scene is up, the fixed still is never needed again. */
+.cr-live.cr-scene::after{background-image:none}

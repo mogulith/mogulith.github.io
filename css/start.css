@@ -1,0 +1,194 @@
+/* The start flow (js/start.js) and the one-line form that opens it. Prefix: st- */
+
+/* ---------- The form on the page: one field joined to its button ---------- */
+.st-entry{--edge:4px;width:100%;max-width:860px;color:var(--ink)}
+.st-entry label{display:block;margin-bottom:12px;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.st-row{display:flex;border:var(--edge) solid var(--ink);background:transparent;transition:background .2s}
+.st-row:hover{background:rgb(255 255 255/.16)}
+.st-row:focus-within{background:#fff}
+.st-row input{flex:1;height:84px;padding:0 24px;border:0;background:none;font-size:clamp(22px,2.3vw,34px);font-weight:760;font-stretch:108%;letter-spacing:-.03em;outline:0;text-overflow:ellipsis}
+.st-row input::placeholder{color:var(--ink);opacity:.88;font-weight:480}
+.st-row input:focus::placeholder{color:var(--soft);opacity:1}
+.st-row .btn{flex:none;min-height:84px;padding:0 34px;font-size:20px;font-weight:760}
+.st-row .btn:focus-visible{outline:3px solid #fff;outline-offset:-9px}
+.st-row .btn:hover:focus-visible{outline-color:var(--ink)}
+.st-err{min-height:1.5em;margin-top:12px;font-weight:650}
+@media(max-width:640px){
+  .st-row{flex-direction:column}
+  .st-row input{flex:none;height:68px;padding:0 18px;font-size:24px}
+  .st-row .btn{min-height:66px;width:100%}
+}
+
+/* ---------- The full-screen flow ---------- */
+.st-dialog{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:transparent;color:var(--ink);overscroll-behavior:contain}
+.st-dialog::backdrop{background:none}
+.st-stage{position:absolute;inset:var(--st-y,0) 0 auto;height:var(--st-h,100dvh);container:st/size;will-change:transform}
+.st-screen{--pad:var(--gut);isolation:isolate;position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(max-content,1fr) auto;overflow:hidden auto;overscroll-behavior:contain;background:var(--bg);color:var(--fg);scrollbar-width:none}
+.st-screen::-webkit-scrollbar{display:none}
+/* Three rooms. --next is the colour of the room you walk into, so the pressed block already matches it. */
+.st-on-hot{--bg:var(--hot);--fg:var(--ink);--block:var(--ink);--on-block:#fff;--next:#fff;--on-next:var(--ink)}
+.st-on-ink{--bg:var(--ink);--fg:#fff;--block:var(--hot);--on-block:var(--ink);--next:#fff;--on-next:var(--ink)}
+.st-on-paper{--bg:#fff;--fg:var(--ink);--block:var(--hot);--on-block:var(--ink);--next:var(--ink);--on-next:#fff}
+.st-screen :focus-visible{outline-color:currentColor}
+
+/* Top line */
+.st-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px calc(var(--pad) - 12px);min-height:76px}
+.st-tool{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 12px;border:0;background:none;font-weight:650;cursor:pointer;justify-self:start}
+.st-tool:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.st-close{grid-column:3;justify-self:end}
+.st-icon{flex:none;width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2.6}
+.st-clock{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums;font-weight:560}
+.st-clock i{width:20px;height:20px;border:2.5px solid;background:conic-gradient(currentColor calc(var(--t,0)*1turn),transparent 0)} /* one full turn is five minutes */
+
+/* Question and monument */
+.st-main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);column-gap:clamp(24px,4vw,72px);padding-inline:var(--pad)}
+.st-ask{align-self:start;padding-block:clamp(8px,3.4cqh,44px) 32px;position:relative;z-index:1}
+.st-q{font-size:clamp(36px,min(6.2cqw,10.4cqh),132px);line-height:.97;outline:0;margin-left:-.04em}
+.st-budget .st-q{font-size:clamp(32px,min(5cqw,8.4cqh),104px)}
+.st-q label{cursor:inherit}
+.st-word{display:inline-block;overflow:clip;overflow-clip-margin:0;padding:.06em .05em .2em;margin:-.06em -.05em -.2em}
+.st-word>span{display:inline-block}
+.st-sub{margin-top:clamp(16px,2.8cqh,30px);max-width:34em;font-size:clamp(18px,1.6cqw,24px);line-height:1.38}
+.st-sub a{font-weight:650;text-underline-offset:3px}
+.st-hint{margin-top:10px;font-size:18px;opacity:.88}
+@media(hover:none){.st-hint{display:none}}
+.st-monument{align-self:end;position:relative;height:100%;min-height:0;display:flex;align-items:flex-end;pointer-events:none}
+.st-mark{display:block;width:100%;height:auto;max-height:100%;overflow:visible;fill:currentColor}
+.st-ghost{opacity:.09}
+.st-stone{visibility:hidden;stroke:currentColor;stroke-width:.8}.st-stone.is-in{visibility:visible}
+.st-door{fill:var(--next);transform:scaleY(0);transform-box:fill-box;transform-origin:50% 100%;transition:transform .7s cubic-bezier(.72,0,.12,1) .75s}
+.st-open .st-door{transform:none}
+.st-leg{transform-box:fill-box;transform-origin:50% 0}
+.is-walking .st-leg{animation:st-leg .46s ease-in-out var(--d,0s) infinite alternate}
+.is-walking .st-leg-b{animation-direction:alternate-reverse}
+.is-walking .st-body{animation:st-bob .23s ease-in-out var(--d,0s) infinite alternate}
+@keyframes st-leg{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}
+@keyframes st-bob{to{transform:translateY(-.9px)}}
+
+/* The floor: every answer is a block that runs edge to edge */
+.st-floor{position:relative;z-index:1;--h:clamp(148px,25cqh,264px)}
+.st-floor button{border:0;cursor:pointer;color:var(--on-block);background:var(--block)}
+.st-choices{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
+.st-choices button{display:flex;align-items:flex-end;min-height:var(--h);padding:26px 28px 28px;text-align:left;font-size:clamp(24px,min(3.1cqw,5.6cqh),58px);font-weight:820;font-stretch:112%;letter-spacing:-.04em;line-height:1;transition:background .16s,color .16s}
+.st-choices button:first-child{padding-left:var(--pad)}
+.st-choices span{max-width:9em;text-wrap:balance}
+.st-number .st-choices button{font-size:clamp(24px,min(2.6cqw,5.2cqh),50px)}
+.st-choices button:focus-visible,.st-floor button:focus-visible{outline:4px solid currentColor;outline-offset:-14px}
+@media(hover:hover){.st-stage:not(.st-quiet) .st-floor button:hover{background:var(--next);color:var(--on-next)}}
+.st-floor button:active,.st-choices [aria-pressed=true]{background:var(--next);color:var(--on-next)}
+
+.st-field{display:grid;grid-template-columns:1fr minmax(270px,29cqw);--type:clamp(26px,5.4cqw,92px);--st-type:var(--type)}
+.st-field input{height:var(--h);padding:0 24px 0 var(--pad);border:0;background:#fff;color:var(--ink);font-size:var(--type);font-weight:820;font-stretch:110%;letter-spacing:-.045em;outline:0;caret-color:var(--hot);appearance:none}
+.st-field input::placeholder{color:#767069;font-weight:420;opacity:1}
+.st-field input:focus-visible{box-shadow:inset 0 0 0 7px var(--block)}
+.st-field input:-webkit-autofill{-webkit-text-fill-color:var(--ink);box-shadow:inset 0 0 0 300px #fff}
+.st-floor.st-field{position:sticky;bottom:0}
+.st-go,.st-confirm{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 var(--pad) 0 30px;font-size:clamp(22px,min(2.5cqw,4.6cqh),42px);font-weight:820;font-stretch:112%;letter-spacing:-.035em;line-height:1;text-align:left;white-space:nowrap}
+.st-on-hot .st-go{background:var(--ink);color:#fff}
+.st-warn{position:absolute;left:0;bottom:100%;max-width:100%;padding:15px 24px 16px var(--pad);background:var(--block);color:var(--on-block);font-weight:680;font-size:clamp(17px,1.5cqw,22px);line-height:1.3}
+.st-warn:empty{display:none}
+.st-warn:not(:empty){animation:st-up .28s cubic-bezier(.16,.84,.24,1)}
+@keyframes st-up{from{clip-path:inset(100% 0 0)}}
+
+/* Notes that keep us honest */
+.st-note,.st-save{margin-top:20px;max-width:36em;font-size:18px;line-height:1.4}
+.st-note{width:fit-content;padding:13px 18px 14px;background:var(--ink);color:#fff;font-weight:600}
+.st-save[hidden]{display:none}
+.st-text{min-height:44px;padding:0 4px;border:0;background:none;font-weight:750;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
+
+/* ---------- Calendar ---------- */
+.st-calendar .st-q{font-size:clamp(38px,min(6.2cqw,10cqh),120px)}
+.st-calendar .st-main{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr)}
+.st-calendar .st-ask{padding-bottom:26px}
+.st-calendar .st-sub,.st-calendar .st-note{max-width:none}
+.st-cal{border-top:4px solid var(--ink)}
+.st-col:first-child .st-slot,.st-col:first-child .st-dayname{padding-left:var(--pad)}
+.st-confirm{width:100%;min-height:clamp(76px,10.5cqh,104px);padding-left:var(--pad)}
+.st-confirm[hidden]{display:none}
+.st-frame{position:relative;height:max(620px,58cqh)}
+.st-frame iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.st-loading{position:absolute;inset:0;display:grid;place-content:center;font-weight:650}
+.st-calendar:has(.st-real) .st-main{grid-template-columns:1fr}
+
+/* ---------- Early ---------- */
+.st-why{display:grid;gap:16px;margin-top:clamp(16px,3cqh,30px);max-width:33em;font-size:clamp(18px,1.6cqw,23px);line-height:1.42}
+.st-why .st-note,.st-why .st-save{margin-top:0}
+.st-early .st-main{grid-template-columns:1fr}
+.st-early .st-ask{padding-bottom:clamp(36px,7cqh,80px)}
+.st-list{--next:var(--hot);display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);background:var(--ink);color:#fff;padding-inline:var(--pad)}
+.st-todo{padding-block:clamp(44px,7cqh,84px)}
+.st-list .st-monument{position:sticky;bottom:0;height:auto}
+.st-list h3{max-width:16em;font-size:clamp(28px,3.5cqw,58px);font-weight:840;font-stretch:112%;letter-spacing:-.042em;line-height:1}
+.st-list h3+p{margin-top:16px}
+.st-checks{margin-top:clamp(28px,5cqh,56px);max-width:1040px}
+.st-checks label{display:grid;grid-template-columns:44px 1fr;gap:clamp(16px,2vw,28px);padding:22px 0 24px;border-top:1px solid #4a4542;cursor:pointer;font-size:clamp(18px,1.45cqw,21px);line-height:1.45}
+.st-checks b{display:block;margin-bottom:4px;font-size:1.28em;font-weight:760;font-stretch:107%;letter-spacing:-.025em;line-height:1.2}
+.st-checks input{appearance:none;width:44px;height:44px;margin:0;border:3px solid #fff;cursor:pointer;transition:background .15s,border-color .15s}
+.st-checks input:checked{background:var(--hot);border-color:var(--hot)}
+.st-checks label:hover input:not(:checked){background:#4a4542}
+.st-verdict:not(:empty){padding-top:26px;border-top:1px solid #4a4542;font-size:clamp(20px,2cqw,28px);font-weight:720}
+.st-pair{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.st-block{min-height:92px;padding:0 28px;font-size:clamp(19px,1.7cqw,26px);font-weight:760;font-stretch:108%;letter-spacing:-.03em;text-align:left}
+.st-pair .st-block:first-child{padding-left:var(--pad)}
+
+/* ---------- Done ---------- */
+.st-done .st-q{font-size:clamp(42px,min(7cqw,12cqh),148px)}
+.st-end{background:var(--ink);color:#fff}
+.st-next{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4cqw,64px);padding:clamp(28px,4.6cqh,48px) var(--pad) clamp(30px,5cqh,56px)}
+.st-next h3{margin-bottom:10px;font-size:clamp(22px,2cqw,32px);font-weight:820;font-stretch:112%;letter-spacing:-.035em}
+.st-next p{max-width:26em;font-size:clamp(17px,1.35cqw,20px);line-height:1.42}
+.st-foot{display:grid;grid-template-columns:1fr auto auto;border-top:3px solid var(--hot)}
+.st-foot>p{align-self:center;padding:20px 28px 20px var(--pad);font-weight:600}
+.st-foot .st-block{border-left:3px solid var(--hot);padding-inline:32px}
+
+/* ---------- Phones and narrow windows ---------- */
+@container st (max-width:820px){
+  .st-screen{--pad:20px}
+  .st-top{min-height:60px;padding:6px 8px}
+  .st-clock{font-size:16px;gap:9px}.st-clock i{width:18px;height:18px}
+  .st-main{display:flex;flex-direction:column}
+  .st-ask{flex:none;padding-block:clamp(4px,2cqh,20px) 20px}
+  .st-q{font-size:clamp(34px,min(11.8cqw,9.4cqh),76px)}
+  .st-budget .st-q{font-size:clamp(28px,min(9.2cqw,7.6cqh),60px)}
+  .st-signup .st-q{font-size:clamp(32px,min(10.7cqw,8.6cqh),70px)}
+  .st-sub{margin-top:14px;font-size:18px}
+  .st-monument{flex:1 1 0;width:min(84%,420px);margin-left:auto;container:mon/size;height:auto;align-self:auto}
+  .st-choices{grid-auto-flow:row;gap:2px}
+  .st-choices button,.st-number .st-choices button,.st-choices button:first-child{min-height:clamp(60px,9.4cqh,84px);align-items:center;padding:8px 20px;font-size:clamp(22px,6.2cqw,34px)}
+  .st-choices span{max-width:none}
+  .st-field{grid-template-columns:1fr;--type:clamp(26px,8cqw,48px)}
+  .st-field input{height:clamp(64px,11cqh,88px);padding-inline:20px}
+  .st-go,.st-confirm{min-height:clamp(60px,10cqh,80px);padding-inline:20px;font-size:24px}
+  .st-confirm{font-size:clamp(17px,5.1cqw,24px)}
+  .st-calendar .st-q{font-size:clamp(32px,min(10cqw,9cqh),76px)}
+  .st-warn{padding-inline:20px}
+  .st-col,.st-dayname,.st-gap{display:none}
+  .st-floor .st-slot,.st-col:first-child .st-slot{padding:0 20px;font-size:21px}
+  .st-calendar .st-monument{display:flex}
+  .st-list{display:block}
+  .st-todo{padding-block:44px 28px}
+  .st-list .st-monument{position:static;container:none;height:auto;padding-top:20px}
+  .st-done .st-monument{flex:1 0 46cqw;margin-top:12px}
+  .st-pair,.st-foot{grid-template-columns:1fr;gap:2px}
+  .st-next{grid-template-columns:1fr;gap:22px;padding:26px 20px 30px}
+  .st-block{min-height:68px;padding-inline:20px}
+  .st-foot{gap:0}.st-foot .st-block{border-left:0;border-top:2px solid var(--hot);padding-inline:20px}
+  .st-foot>p{padding:18px 20px}
+}
+@container st (max-width:400px){.st-top{display:flex;justify-content:space-between}.st-tool:not(.st-close) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@container st (max-width:820px) and (max-height:430px){ /* small phone, keyboard open */
+  .st-top{min-height:48px;padding-block:0}
+  .st-q{font-size:28px}
+  .st-ask{padding-block:0 12px}
+  .st-sub{margin-top:8px;font-size:16px;line-height:1.3}
+  .st-field{--type:28px}
+  .st-field input{height:58px}.st-go{min-height:54px}
+}
+@container st (min-width:821px) and (max-height:760px){
+  .st-calendar .st-top{min-height:60px;padding-block:6px}
+  .st-calendar .st-ask{padding-block:4px 16px}
+  .st-calendar .st-sub,.st-calendar .st-note{margin-top:12px}
+  .st-dock p,.st-calendar .st-confirm{min-height:66px}
+}
+/* No room to stand (keyboard open, short window): the monument steps aside */
+@container mon (max-height:72px){.st-mark{display:none}}
