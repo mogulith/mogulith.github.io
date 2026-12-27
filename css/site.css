@@ -70,7 +70,7 @@ a{color:inherit}button,input,textarea{font:inherit;color:inherit}
 .sample .film{aspect-ratio:4/3}.film video{display:block;width:100%;height:100%;object-fit:cover}
 .reel{position:absolute;left:0;top:0;width:1512px;height:771px;transform-origin:0 0;overflow:hidden;background:#f9f9f9}
 .reel img{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}.reel img.on{visibility:visible}
-.mark-note{position:absolute;left:16px;top:16px;z-index:4;background:var(--ink);color:#fff;font-size:15px;font-weight:620;line-height:1.2;padding:9px 13px;border-radius:9px;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .35s var(--ease)}.mark-note.on{opacity:1;transform:none}
+.mark-note{position:absolute;right:16px;top:16px;z-index:4;background:var(--ink);color:#fff;font-size:15px;font-weight:620;line-height:1.2;padding:9px 13px;border-radius:9px;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .35s var(--ease)}.mark-note.on{opacity:1;transform:none}
 .film-bar{display:flex;align-items:center;gap:14px;margin-top:16px;font-size:15px;font-variant-numeric:tabular-nums}
 .play{flex:none;min-width:104px;padding:0 15px;height:38px;border:1.5px solid var(--ink);border-radius:9px;background:none;font-weight:620;font-size:15px;cursor:pointer;transition:background .2s,color .2s}.play:hover{background:var(--ink);color:#fff}
 .track{position:relative;flex:1;height:26px;cursor:pointer;touch-action:none}.track::before,.track i{content:"";position:absolute;left:0;top:11px;height:4px;border-radius:2px;background:#dcd8d5}.track::before{width:100%}.track i{background:var(--ink)}
@@ -206,7 +206,7 @@ button.x{position:relative;cursor:pointer}button.x::after{content:"";position:ab
  .sample .film{aspect-ratio:5/4}.replay .film.tall{width:min(240px,100%);margin-inline:auto}
  html{scroll-padding-top:62px}.hd .in{height:62px}.stage{padding:14px 14px 18px}.stage-mid{min-height:404px}
  .panel{--c:142px;--n:30px;gap:22px;padding:18px 16px 20px}.lanes{min-height:300px}.row .who-svg{width:24px;height:24px;margin-top:-12px}.row u svg{width:22px;height:22px}.row .through u svg{margin:-11px 0 0 -9px}.gate>div{padding:14px 9px}.gate b{font-size:17px}.gate span{font-size:15px;padding:10px 0;margin-top:14px;letter-spacing:-.02em}.gate em{height:72px;gap:5px}.counts{gap:8px 22px}.counts b{font-size:38px}.counts p{font-size:15px}.counts :is(small,button){grid-area:2/1/3/-1;align-self:center}.counts small{justify-self:start}.ft .in{flex-wrap:wrap}.ft p{order:3;width:100%}
- .mark-note{left:10px;top:10px;font-size:15px}.why{align-items:flex-start}
+ .mark-note{right:10px;top:10px}.why{align-items:flex-start}
  .end .two:not(:has(.replay[hidden])) .lead{min-height:4.5em}
  .ask-row{flex-direction:column;gap:4px}.ask-row .btn{width:100%}.ask input{flex:none;width:100%;height:50px}
  .cur p{font-size:15px;max-width:204px;padding:8px 11px}.qs details p{padding-right:0}.list li{font-size:17px;gap:8px;padding:9px 0}.list li:nth-child(n+5):nth-child(-n+12){position:absolute;visibility:hidden}.list li.gap{display:flex;counter-increment:none;color:#8f8984}.list li.gap::before{content:""}.list li[data-tag]::after{font-size:15px;padding:6px 8px}}
