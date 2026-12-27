@@ -1,6 +1,6 @@
 // Plays the visitor's own visit back to them at the end of the page, with what I'd have noticed and one guess about why.
 // Everything here stays in this tab's memory. Nothing is saved or sent, unless the visitor keeps the picture themselves.
-import { cursor, calm, clock, slider } from './cursor.js?v=10';
+import { cursor, calm, clock, slider } from './cursor.js?v=11';
 
 export function mountReplay(root) {
   const main = document.querySelector('main'), parts = [...document.querySelectorAll('[data-part]')].filter(p => !p.contains(root)), frameWide = () => document.documentElement.clientWidth;
@@ -32,7 +32,9 @@ export function mountReplay(root) {
 
   // It takes its place early, so nothing jumps, but it keeps recording until the visitor has rested on it for a moment.
   const view = root.querySelector('.film'), heading = root.parentElement.querySelector('h2'), lead = document.getElementById('end-lead'), firstWords = [heading.textContent, lead.textContent];
-  const shape = () => { view.classList.toggle('tall', innerHeight > innerWidth); view.style.height = view.clientWidth * Math.min(1.7, Math.max(.6, innerHeight / frameWide())) + 'px'; };
+  // On a wide window the empty sides of the page are left out, so the copy is as large as it can be.
+  const side = () => Math.max(0, document.querySelector('.hd .in').getBoundingClientRect().left - 48), shown = () => frameWide() - 2 * side();
+  const shape = () => { view.classList.toggle('tall', innerHeight > innerWidth); view.style.height = view.clientWidth * Math.min(1.7, Math.max(.6, innerHeight / shown())) + 'px'; };
   const put = (hidden, h = hidden ? firstWords[0] : '<span>That was your visit\nto my page.</span>Now let me\nvisit your product.') => { root.hidden = hidden; heading.innerHTML = h; };
   function open() {
     if (!root.hidden || Math.abs(frameWide() - width) > 40 || !notes().length) return;   // came straight here, or turned the phone since: nothing to show
@@ -77,7 +79,7 @@ export function mountReplay(root) {
   }
 
   // A copy of the page, laid out at the width it was visited at and shrunk to fit. `put` moves it to one moment of the visit.
-  function copyInto(page, cur, scale) {
+  function copyInto(page, cur, scale, edge, across) {
     const copy = main.cloneNode(true), me = cursor(cur), top = document.querySelector('.hd').offsetHeight;
     copy.querySelectorAll('#send,.cur,.sr,.yours').forEach(e => e.remove());
     copy.removeAttribute('id'); copy.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
@@ -85,7 +87,7 @@ export function mountReplay(root) {
     copy.querySelectorAll('[name]').forEach(i => i.removeAttribute('name'));
     copy.querySelectorAll('[role]').forEach(i => i.removeAttribute('role'));
     page.inert = true; page.replaceChildren(copy); page.style.width = width + 'px';
-    return { me, put: f => { page.style.transform = `translateY(${-(f.y - top) * scale()}px) scale(${scale()})`; me.jump(f.x * scale(), f.m * scale()); } };
+    return { me, put: f => { page.style.transform = `translate(${-edge * scale()}px, ${-(f.y - top) * scale()}px) scale(${scale()})`; me.jump(Math.min(across * scale() - 26, Math.max(4, (f.x - edge) * scale())), f.m * scale()); } };
   }
 
   // The replay at the end. It's put together when the visitor rests on it, and again if they went back to the page in between.
@@ -107,8 +109,8 @@ export function mountReplay(root) {
   function ready() {
     if (!notes().length) return put(true);
     set(false); shape(); now = 0; made = t;
-    const wide = width;
-    cut = { film: film.slice(), total: t, wide, ...copyInto(root.querySelector('.rp-page'), view.querySelector(':scope > .cur'), () => view.clientWidth / wide) };
+    const wide = width, edge = side(), across = wide - 2 * edge;
+    cut = { film: film.slice(), total: t, wide, ...copyInto(root.querySelector('.rp-page'), view.querySelector(':scope > .cur'), () => view.clientWidth / across, edge, across) };
     read(); bar.setAttribute('aria-valuemax', Math.round(length())); lead.textContent = firstWords[1];
     show(0); root.classList.add('ready');
     if (calm) finish(); else setTimeout(() => { if (!playing && !now) set(true); }, 400);

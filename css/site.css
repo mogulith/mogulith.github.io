@@ -146,7 +146,7 @@ button.x{position:relative;cursor:pointer}button.x::after{content:"";position:ab
 .gate b{text-wrap:balance;font-size:20px;line-height:1.2;letter-spacing:-.02em;font-weight:640}.gate span{margin-top:18px;padding:13px 0;border-radius:9px;background:var(--ink);color:#fff;text-align:center;font-size:15px;font-weight:620}.gate .now span{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
 .gate i{height:42px;margin-top:12px;border:1.5px solid var(--line);border-radius:8px}
 .gate em{display:flex;align-items:flex-end;gap:8px;height:96px;margin-top:18px}.gate em s{flex:1;border-radius:4px 4px 0 0;background:var(--ink);height:calc(var(--h)*1%)}.gate em s:nth-child(1){--h:38}.gate em s:nth-child(2){--h:56}.gate em s:nth-child(3){--h:47}.gate em s:nth-child(4){--h:78}.gate em s:nth-child(5){--h:96}
-.counts{display:flex;flex-direction:column;justify-content:center;gap:26px}.counts p{color:var(--soft);line-height:1.3;transition:opacity .5s .9s}.counts b{display:block;font-size:clamp(46px,4.2vw,60px);line-height:1;font-weight:640;letter-spacing:-.045em;color:var(--ink);white-space:nowrap;margin-bottom:6px}.counts p:first-child b{color:#7d7773}.counts small{font-size:15px;color:var(--soft)}.counts button{justify-self:start;padding:4px 0;color:var(--soft);transition:opacity .4s}.panel:not([data-now="3"]) .counts button{opacity:0;visibility:hidden}
+.counts{display:flex;flex-direction:column;justify-content:center;gap:26px}.counts p{color:var(--soft);line-height:1.3;transition:opacity .5s .9s}.counts b{display:block;font-size:clamp(46px,4.2vw,60px);line-height:1;font-weight:640;letter-spacing:-.045em;color:var(--ink);white-space:nowrap;margin-bottom:6px}.counts p:first-child b{color:#7d7773}.five{display:block;width:92px;height:12px;margin:10px 0 8px;overflow:visible;fill:var(--ink)}.counts p:first-child .five{fill:#7d7773}.five .no{fill:none;stroke:#a7a19d;stroke-width:1.5}.counts small{font-size:15px;color:var(--soft)}.counts button{justify-self:start;padding:4px 0;color:var(--soft);transition:opacity .4s}.panel:not([data-now="3"]) .counts button{opacity:0;visibility:hidden}
 .panel[data-now="0"] .a :is(i),.panel:not([data-now="3"]) .b i{width:0}.panel[data-now="0"] .a u,.panel:not([data-now="3"]) .b u{left:var(--n);opacity:0}
 .panel:not([data-now="3"]) .b .who-svg{opacity:0;transform:translateX(-14px)}.panel[data-now="3"] .a .who-svg,.panel[data-now="3"] .a u{opacity:0}
 .panel[data-now="3"] .a{opacity:0}
@@ -248,3 +248,19 @@ html:not(.js) .reel{width:100%;height:100%}html:not(.js) .reel img{object-fit:co
 .stage[data-now=after] .before{transition-duration:.14s,.3s}.stage[data-now=after] .after{transition-delay:.14s}
 /* A handle, so the films' bars look like something you can drag. */
 .track i::after{content:"";position:absolute;right:-6px;top:-4px;width:12px;height:12px;border-radius:50%;background:var(--ink);scale:0;transition:scale .2s var(--ease)}:is(.track:hover,.track:focus-visible) i::after{scale:1}
+
+/* ---------- Finishing ---------- */
+.fine a{white-space:nowrap}
+/* The terms are a ruled list on the page's own two columns, so they don't repeat the three steps above them. */
+@media(min-width:1001px){.deal{--g2:clamp(36px,4.6vw,72px);display:block;padding-top:0;border-top:0}
+ .deal p{position:relative;margin-left:calc(50% + var(--g2)/2);padding-block:16px}
+ .deal p::before{content:"";position:absolute;top:0;right:0;left:calc(-100% - var(--g2));border-top:1px solid var(--line)}
+ .deal b{position:absolute;top:16px;left:calc(-100% - var(--g2));width:100%;margin:0;line-height:26px}}
+/* A short window still holds the Fi heading, the form and the count together. */
+@media(min-width:1001px) and (max-height:820px){#fi{scroll-margin-top:12px}.fi h2{margin-bottom:24px}.how{margin-top:16px}.how li{padding:8px 0}.fi .stage{padding-block:16px}.fi .stage-mid{flex-basis:350px;min-height:350px}}
+/* Tablets: the replay stands beside the words, as it does on a laptop, and its bar is as wide as its film. */
+@media(min-width:601px) and (max-width:1000px){.replay:has(.film.tall){width:min(300px,100%)}
+ .panel{position:relative}.counts small{grid-area:auto;position:absolute;top:clamp(24px,3vw,44px);right:clamp(24px,3vw,44px);line-height:1.2}}
+@media(min-width:700px) and (max-width:1000px){.end .two:has(.film.tall):not(:has(.replay[hidden])){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto auto auto 1fr;column-gap:36px;align-items:start}
+ .end .two:has(.film.tall):not(:has(.replay[hidden]))>.replay{grid-area:1/1/5/2;width:100%;margin:0}.end .two:has(.film.tall):not(:has(.replay[hidden])) .end-words>*{grid-column:2}
+ .end .two:has(.film.tall):not(:has(.replay[hidden])) .lead{min-height:4.5em}.replay .film.tall{width:100%}}

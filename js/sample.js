@@ -1,6 +1,6 @@
 // The sample on the first screen: a first visit to Datawrapper, told with real pictures of it, a moving view and a cursor.
 // To use a real recording instead, set `sampleVideo` in js/config.js to the address of an .mp4 file.
-import { cursor, calm, clock, onceSeen, slider } from './cursor.js?v=10';
+import { cursor, calm, clock, onceSeen, slider } from './cursor.js?v=11';
 
 const W = 1512, H = 771;
 // t = seconds. pic = which picture. x,y = where the cursor goes. see = middle of the view and how much of the page's width it shows. m = another middle for phones.
