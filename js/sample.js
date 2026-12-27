@@ -1,6 +1,6 @@
 // The sample on the first screen: a first visit to Datawrapper, told with real pictures of it, a moving view and a cursor.
 // To use a real recording instead, set `sampleVideo` in js/config.js to the address of an .mp4 file.
-import { cursor, calm, clock, onceSeen, slider } from './cursor.js?v=8';
+import { cursor, calm, clock, onceSeen, slider } from './cursor.js?v=9';
 
 const W = 1512, H = 771;
 // t = seconds. pic = which picture. x,y = where the cursor goes. see = middle of the view and how much of the page's width it shows. m = another middle for phones.
@@ -53,7 +53,7 @@ export function mountSample(root, ended = () => {}) {
     me.jump(Math.max(10, Math.min(w - 30, (x - cx) * z + w / 2)), (y - cy) * z + h / 2, b.up);
     me.say(t - b.t > .55 || a.say === b.say ? b.say : '');
     if (b.press && t - b.t > .8 && pressed !== i) { pressed = i; if (playing) me.press(); }
-    note.textContent = b.note; note.classList.toggle('on', !!b.note);
+    if (b.note) note.textContent = b.note; note.classList.toggle('on', !!b.note);
     fill.style.width = t / END * 100 + '%'; time.textContent = clock(t); bar.setAttribute('aria-valuenow', Math.round(t)); bar.setAttribute('aria-valuetext', clock(t));
   }
   function frame() {

@@ -1,5 +1,5 @@
 // The old Fi Money setup and the new one. A cursor shows both once, then the visitor can try them.
-import { cursor, calm, wait, onceSeen } from './cursor.js?v=8';
+import { cursor, calm, wait, onceSeen } from './cursor.js?v=9';
 
 export function mountStage(stage) {
   const box = stage.querySelector('.stage-mid'), me = cursor(stage.querySelector('#cur')), score = stage.querySelector('#score b'), ticks = stage.querySelector('#ticks');
@@ -64,5 +64,6 @@ export function mountStage(stage) {
   on.addEventListener('click', () => { const was = stage.classList.contains('is-on'); mine(); turnOn(!was); });
 
   show('before'); me.say('');
-  onceSeen(box, .6, () => { if (!stage.dataset.tried) demo(); });
+  // Waits for the number under the card, so nobody misses it going from 53 to 79.
+  onceSeen(score.parentElement, .9, () => { if (!stage.dataset.tried) demo(); });
 }

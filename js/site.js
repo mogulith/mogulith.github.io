@@ -1,9 +1,9 @@
 // Puts the page's parts together. The words all work without any of this.
-import { mountForms } from './form.js?v=8';
-import { mountSample } from './sample.js?v=8';
-import { mountStage } from './stage.js?v=8';
-import { mountReplay } from './replay.js?v=8';
-import { calm, onceSeen } from './cursor.js?v=8';
+import { mountForms } from './form.js?v=9';
+import { mountSample } from './sample.js?v=9';
+import { mountStage } from './stage.js?v=9';
+import { mountReplay } from './replay.js?v=9';
+import { calm, onceSeen } from './cursor.js?v=9';
 
 mountForms();
 mountStage(document.getElementById('stage'));
@@ -47,7 +47,7 @@ function step(n, go) {
   steps.forEach((li, i) => { li.classList.toggle('on', i + 1 === n); li.querySelector('button').setAttribute('aria-pressed', i + 1 === n); li.classList.toggle('was-on', i + 1 < n); li.style.setProperty('--for', (go && HOLD[n] || 400) + 'ms'); });
   if (go && n < 3) turn = setTimeout(() => step(n + 1, true), HOLD[n]);
 }
-if (calm) step(3); else { step(0); onceSeen(panel, Math.min(.9, innerHeight * .6 / panel.offsetHeight), () => step(1, true)); }
+if (calm) step(3); else { step(0); onceSeen(panel, Math.min(.6, innerHeight * .6 / panel.offsetHeight), () => step(1, true)); }
 const from = (n, go) => { panel.classList.add('snap'); step(n - 1); panel.offsetWidth; panel.classList.remove('snap'); step(n, go); }; // from the start of that step
 steps.forEach((li, i) => li.querySelector('button').addEventListener('click', () => from(i + 1)));
 document.getElementById('panel-again').addEventListener('click', () => from(1, !calm));

@@ -1,6 +1,6 @@
 // Plays the visitor's own visit back to them at the end of the page, with what I'd have noticed and one guess about why.
 // Everything here stays in this tab's memory. Nothing is saved or sent, unless the visitor keeps the picture themselves.
-import { cursor, calm, clock, slider } from './cursor.js?v=8';
+import { cursor, calm, clock, slider } from './cursor.js?v=9';
 
 export function mountReplay(root) {
   const main = document.querySelector('main'), parts = [...document.querySelectorAll('[data-part]')].filter(p => !p.contains(root)), frameWide = () => document.documentElement.clientWidth;
@@ -33,7 +33,7 @@ export function mountReplay(root) {
   // It takes its place early, so nothing jumps, but it keeps recording until the visitor has rested on it for a moment.
   const view = root.querySelector('.film'), heading = root.parentElement.querySelector('h2'), lead = document.getElementById('end-lead'), firstWords = [heading.textContent, lead.textContent];
   const shape = () => { view.classList.toggle('tall', innerHeight > innerWidth); view.style.height = view.clientWidth * Math.min(1.7, Math.max(.6, innerHeight / frameWide())) + 'px'; };
-  const put = (hidden, h = hidden ? firstWords[0] : 'That was your visit to my page. Now let me visit your product.') => { root.hidden = hidden; heading.textContent = h; };
+  const put = (hidden, h = hidden ? firstWords[0] : 'That was your visit\nto my page.\nNow let me\nvisit your product.') => { root.hidden = hidden; heading.textContent = h; };
   function open() {
     if (!root.hidden || Math.abs(frameWide() - width) > 40 || !notes().length) return;   // came straight here, or turned the phone since: nothing to show
     put(false); shape();
