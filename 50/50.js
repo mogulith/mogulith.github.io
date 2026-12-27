@@ -5,7 +5,7 @@
   const lines = {
     box: say.textContent,
     any: 'Nine of the 24 boxes contain the word “anything”. Six of those nine also show categories or examples under the box.',
-    task: 'Only Arena, QuillBot, Adot and Replit show a ready-made task you could pick as it stands. Three more, Lovable, Base44 and OpenEvidence, hint at one as the box types itself.'
+    task: 'Only Arena, QuillBot, Adot and Replit show a specific request you could use as it stands. Three more, Lovable, Base44 and OpenEvidence, hint at one as the box types itself.'
   };
   const buttons = [...map.querySelectorAll('button')];
   const show = kind => {
