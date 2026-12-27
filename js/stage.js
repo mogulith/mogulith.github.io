@@ -1,5 +1,5 @@
 // The old Fi Money setup and the new one. A cursor shows both once, then the visitor can try them.
-import { cursor, calm, wait, onceSeen } from './cursor.js?v=5';
+import { cursor, calm, wait, onceSeen } from './cursor.js?v=6';
 
 export function mountStage(stage) {
   const box = stage.querySelector('.stage-mid'), me = cursor(stage.querySelector('#cur')), score = stage.querySelector('#score b'), ticks = stage.querySelector('#ticks');

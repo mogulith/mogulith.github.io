@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What I’d fix first: an example from Mogulith</title>
+<meta name="description" content="An example of the page you get after a first visit: what stopped me, what I’d change first, and what I can’t tell yet.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Fix this first: show a finished chart before you ask for data."><meta property="og:description" content="An example of the page you get from Mogulith, made from one visit to Datawrapper, which isn’t a client."><meta property="og:image" content="https://mogulith.github.io/img/example.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css?v=6">
+<link rel="stylesheet" href="../css/example.css?v=6">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="mark" viewBox="0 0 65.5 100"><path d="M0 0H19.6L32.7 40 45.8 0H65.5V100H48.8V34H42.9V100H22.6V34H16.7V100H0Z"/></symbol>
+</svg>
+<a class="skip" href="#top">Skip to the page</a>
+<header class="hd"><div class="in">
+ <a class="hd-name" href="../"><svg aria-hidden="true"><use href="#mark"/></svg>Mogulith</a>
+ <a class="btn small" href="../#link1">Get a free video</a>
+</div></header>
+
+<main id="top" class="in ex">
+ <p class="ex-note"><b>An example of the page you get.</b> Yours comes from five people trying your product on video. This one comes from a single visit to Datawrapper, a chart maker, on 27 December 2026, so read it as one person’s guess. Datawrapper isn’t a client and didn’t ask for it.</p>
+ <h1>Fix this first: show a finished chart before you ask for data.</h1>
+
+ <figure class="swap" id="swap" data-now="now">
+  <div class="seg" role="group" aria-label="Choose a version"><button type="button" data-show="now" aria-pressed="true">Today</button><button type="button" data-show="next" aria-pressed="false">My suggestion</button></div>
+  <div class="swap-pics"><img class="now" src="../img/sample/data.webp" width="2016" height="1028" alt="Datawrapper’s first step today: a large empty box that says Paste your copied data here."><img class="next" src="../img/sample/after.webp" width="2016" height="1028" alt="My suggestion for the same step: a finished line chart, the words Here’s a finished chart, make it yours, and a button that says Use my own data."></div>
+  <figcaption>The first is Datawrapper’s real screen. The second is my drawing on top of it.</figcaption>
+ </figure>
+
+ <h2>Where I got stuck</h2>
+ <ol class="stuck">
+  <li><img src="../img/sample/one.webp" width="960" height="600" alt="The first step’s instructions, with a small menu that says Select a sample dataset." loading="lazy"><h3>It wants data I don’t have</h3><p>I came to see what it does, so I had nothing to paste. There’s a menu of sample data under the instructions, and I missed it the first time.</p></li>
+  <li><img src="../img/sample/two.webp" width="960" height="600" alt="The second step, with a tick on Upload Data and the words Make sure the data looks right." loading="lazy"><h3>An empty box counts as done</h3><p>Proceed works with nothing pasted, and step one gets its tick. The next screen says “Make sure the data looks right”, and there isn’t any.</p></li>
+  <li><img src="../img/sample/three.webp" width="960" height="600" alt="The third step, with an error: Not enough data to show a line or area chart. Please go back to the Check &amp; Describe step." loading="lazy"><h3>The way back stops one step short</h3><p>The error sends me to Check &amp; Describe. The box I need is on the step before that.</p></li>
+ </ol>
+
+ <div class="two ex-end">
+  <div>
+   <h2>What I’d change, in order</h2>
+   <ol class="order">
+    <li><b>Open on a finished sample chart,</b> with “Use my own data” beside it. This is the biggest of the three to build.</li>
+    <li><b>Send the error to the box itself,</b> and offer a sample right there. Small.</li>
+    <li><b>Say what’s missing beside Proceed</b> when the box is empty. Small.</li>
+   </ol>
+   <p class="fine">The sizes are guesses, because I haven’t seen the code.</p>
+  </div>
+  <div>
+   <h2>What I can’t tell yet</h2>
+   <p>One visit can’t tell you how many people stop here, or how many arrive with their data ready. If most of them do, the first change matters a lot less.</p>
+   <p>That’s why the paid job starts by watching five people. It shows which of these is real before anybody builds anything.</p>
+   <p><b>I’d leave this alone:</b> the four steps across the top always told me where I was, and nobody asked me to sign up on the way to a chart.</p>
+  </div>
+ </div>
+
+ <div class="ex-ask"><h2>Shall I do yours?</h2><p class="lead">It starts with a free video of my first visit.</p><a class="btn" href="../#link1">Get my free video</a></div>
+</main>
+
+<footer class="ft"><div class="in"><a class="hd-name" href="../"><svg aria-hidden="true"><use href="#mark"/></svg>Mogulith</a><p>A design studio by Pranav Miglani</p></div></footer>
+<script type="module" src="../js/example.js?v=6"></script>
+</body>
+</html>

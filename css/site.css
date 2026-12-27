@@ -192,7 +192,7 @@ button.x{cursor:pointer}button.x:hover{background:var(--ink);color:#fff}
  .three{grid-template-columns:1fr;gap:36px;max-width:680px}.deal{grid-template-columns:1fr}}
 @media(max-width:600px){
  .sample .film{aspect-ratio:5/4}
- .hd .in{height:62px}.stage{padding:14px 14px 18px}.stage-mid{height:404px}
+ html{scroll-padding-top:62px}.hd .in{height:62px}.stage{padding:14px 14px 18px}.stage-mid{height:404px}
  .pic{height:240px;padding:18px}.fix .was{transform:translate(-5%,-19%) rotate(-3deg) scale(.86)}.fix .now{transform:translate(5%,0)}.fix em{height:44px}.fix .eg{bottom:9px;right:18px}.tally em{display:none}.three{gap:32px}.three h3{margin-top:18px}.ft .in{flex-wrap:wrap}.ft p{order:3;width:100%}
  .mark-note{left:10px;top:10px;font-size:15px}
  .ask-row{flex-direction:column;gap:4px}.ask-row .btn{width:100%}.ask input{flex:none;width:100%;height:50px}

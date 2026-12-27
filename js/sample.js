@@ -1,10 +1,10 @@
 // The sample on the first screen: a first visit to Datawrapper, told with real pictures of it, a moving view and a cursor.
 // To use a real recording instead, set `sampleVideo` in js/config.js to the address of an .mp4 file.
-import { cursor, calm, clock, onceSeen, slider } from './cursor.js?v=5';
+import { cursor, calm, clock, onceSeen, slider } from './cursor.js?v=6';
 
 const W = 1512, H = 771;
 // t = seconds. pic = which picture. x,y = where the cursor goes. see = middle of the view and how much of the page's width it shows. m = another middle for phones.
-const DATA = 0, CHECK = 1, EMPTY = 2, CHART = 3;
+const DATA = 0, CHECK = 1, EMPTY = 2, AFTER = 3;
 const BEATS = [
   { t: 0, pic: DATA, x: 1000, y: 640, see: [514, 385, 1028], m: [360, 430, 900] },
   { t: .6, x: 690, y: 400, say: 'I need a chart. It wants my data first.' },
@@ -17,8 +17,8 @@ const BEATS = [
   { t: 17.600, note: 'Where a newcomer could give up' },
   { t: 20.400, pic: DATA, x: 560, y: 660, see: [470, 500, 940], m: [286, 540, 640] },
   { t: 21.200, x: 420, y: 596, see: [330, 540, 620], m: [286, 540, 640], say: 'There were samples here all along.' },
-  { t: 24.600, pic: CHART, x: 1240, y: 740, see: [850, 440, 1028] },
-  { t: 25.400, x: 985, y: 372, see: [996, 470, 760], m: [1000, 440, 830], note: 'What I’d try first', say: 'Open on this. Then ask for my data.' },
+  { t: 24.600, pic: AFTER, x: 300, y: 700, see: [514, 385, 1028], m: [514, 440, 1285], note: 'My suggestion', say: '' },
+  { t: 25.800, x: 110, y: 535, say: 'Oh nice. I can start from this one.', note: 'My suggestion' },
 ];
 const END = 31, LEFT_AT = 17.600;
 const ease = k => k < .5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
