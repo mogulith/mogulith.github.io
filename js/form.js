@@ -23,7 +23,7 @@ export function readLink(raw) {
 }
 export function readEmail(raw) {
   const t = String(raw || '').trim().replace(/^mailto:/i, '');
-  if (!t) return { error: 'I need an address, or the video has nowhere to go.' };
+  if (!t) return { error: 'I need your email, so I know where to send the video.' };
   if (/\s/.test(t)) return { error: 'I just need the address, with no spaces in it.' };
   if (!t.includes('@')) return { error: 'There’s no @ in that one. Have another look?' };
   if (!/^[^@,;:<>()"\\]{1,64}@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,24}$/i.test(t) || t.includes('..')) return { error: 'Something’s off after the @. It should end like acme.com.' };
@@ -76,10 +76,10 @@ function takeLink(form) {
   form.link = r.href;
   const id = 'email' + ++count;
   form.step = 'email';
-  form.innerHTML = `<p class="got"><span>Looking at <b></b></span><button type="button" class="text-btn">Change the link</button></p>
+  form.innerHTML = `<p class="got"><span>Your link is <b></b></span><button type="button" class="text-btn">Change the link</button></p>
     <label for="${id}">Where should I send the video?</label>
-    <div class="ask-row"><input id="${id}" name="email" type="email" autocomplete="email" placeholder="you@yourcompany.com"><button class="btn">Send it here</button></div>
-    <p class="ask-err" role="alert"></p><p class="where">It goes into a private Google Form that only I can read, with your time zone and the page that sent you here. No mailing list, and I won’t chase you.</p>`;
+    <div class="ask-row"><input id="${id}" name="email" type="email" autocomplete="email" placeholder="you@yourcompany.com" aria-describedby="err-${id}"><button class="btn">Send my video here</button></div>
+    <p class="ask-err" id="err-${id}" role="alert"></p><p class="where">It goes into a private Google Form that only I can read, with your time zone, the link that brought you here and a random visit number. No mailing list, and I won’t chase you.</p>`;
   form.querySelector('b').textContent = r.host;
   form.querySelector('.text-btn').onclick = () => { form.typed = form.querySelector('input').value; form.step = ''; form.innerHTML = form.first; const i = form.querySelector('input'); i.value = r.href.replace(/^https:\/\//, ''); i.focus(); };
   const input = form.querySelector('input');
@@ -97,7 +97,7 @@ async function takeEmail(form) {
   complain(form, 'That didn’t go through. Check your connection and try again.');
 }
 function finish(from) {
-  document.documentElement.dataset.sent = '1';
+  document.documentElement.dataset.sent = '1'; dispatchEvent(new Event('mogulith-sent'));
   // The other form becomes a thank-you too, unless there's something different in it.
   forms = forms.filter(form => {
     const other = form.step === 'email' ? form.link : form.querySelector('input').value.trim();
@@ -114,7 +114,7 @@ function finish(from) {
       const more = [val(0) && `Open sign-up: ${val(0)}`, val(1) && `Paying customers: ${val(1)}`, val(2) && `Needed to get past sign-up: ${val(2)}`, words && `Where they think people stop: ${words}`].filter(Boolean);
       if (!more.length) { done.querySelector('.ask-err').textContent = 'Nothing’s filled in yet. That’s fine, I already have your link.'; return; }
       told.more = more; button.disabled = true; button.textContent = 'Sending…';
-      if (await send()) { document.querySelectorAll('.done').forEach(d => { d.innerHTML = '<h3 tabindex="-1">That’s everything. Thank you.</h3><p>I’ll watch for the places you mentioned.</p>'; if (!words) d.querySelector('p').textContent = 'I’ll be in touch by email.'; }); done.scrollIntoView({ block: 'center' }); done.querySelector('h3').focus({ preventScroll: true }); }
+      if (await send()) { document.querySelectorAll('.done').forEach(d => { d.innerHTML = '<h3 tabindex="-1">That’s everything. Thank you.</h3><p>I’ll watch for the places you mentioned.</p>'; if (!words) d.querySelector('p').textContent = 'The video will come by email within three working days.'; }); done.scrollIntoView({ block: 'center' }); done.querySelector('h3').focus({ preventScroll: true }); }
       else { button.disabled = false; button.textContent = 'Try again'; done.querySelector('.ask-err').textContent = 'That didn’t go through, but I do have your link and email.'; }
     };
     form.replaceWith(done);

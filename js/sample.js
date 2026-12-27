@@ -1,29 +1,29 @@
 // The sample on the first screen: a first visit to Datawrapper, told with real pictures of it, a moving view and a cursor.
 // To use a real recording instead, set `sampleVideo` in js/config.js to the address of an .mp4 file.
-import { cursor, calm, clock, onceSeen, slider } from './cursor.js?v=6';
+import { cursor, calm, clock, onceSeen, slider } from './cursor.js?v=7';
 
 const W = 1512, H = 771;
 // t = seconds. pic = which picture. x,y = where the cursor goes. see = middle of the view and how much of the page's width it shows. m = another middle for phones.
 const DATA = 0, CHECK = 1, EMPTY = 2, AFTER = 3;
 const BEATS = [
-  { t: 0, pic: DATA, x: 1000, y: 640, see: [514, 385, 1028], m: [360, 430, 900] },
+  { t: 0, pic: DATA, x: 900, y: 600, see: [480, 365, 960], m: [360, 430, 900] },
   { t: .6, x: 690, y: 400, say: 'I need a chart. It wants my data first.' },
-  { t: 4.200, x: 130, y: 672, see: [390, 500, 760], m: [286, 566, 640], press: 1, say: 'What if I press Proceed?' },
-  { t: 7.200, pic: CHECK, x: 360, y: 560, see: [470, 385, 940], m: [300, 380, 680] },
-  { t: 8, x: 520, y: 356, see: [400, 380, 760], m: [300, 380, 680], say: '“Make sure the data looks right.” What data?' },
-  { t: 11.600, x: 196, y: 738, see: [400, 500, 760], m: [300, 566, 680], press: 1, say: 'Proceed again, then.' },
-  { t: 13.800, pic: EMPTY, x: 900, y: 620, see: [900, 385, 1028] },
-  { t: 14.600, x: 960, y: 412, see: [990, 390, 760], say: 'Not enough data. Now it’s sending me back.' },
-  { t: 17.600, note: 'Where a newcomer could give up' },
-  { t: 20.400, pic: DATA, x: 560, y: 660, see: [470, 500, 940], m: [286, 540, 640] },
-  { t: 21.200, x: 420, y: 596, see: [330, 540, 620], m: [286, 540, 640], say: 'There were samples here all along.' },
-  { t: 24.600, pic: AFTER, x: 300, y: 700, see: [514, 385, 1028], m: [514, 440, 1285], note: 'My suggestion', say: '' },
-  { t: 25.800, x: 110, y: 535, say: 'Oh nice. I can start from this one.', note: 'My suggestion' },
+  { t: 3.8, x: 130, y: 664, see: [390, 500, 760], m: [286, 566, 640], press: 1, say: 'What if I press Proceed?' },
+  { t: 6.4, pic: CHECK, x: 360, y: 560, see: [400, 385, 860], m: [300, 380, 680] },
+  { t: 7.2, x: 470, y: 356, see: [400, 380, 760], m: [300, 380, 680], say: '“Make sure the data looks right.” What data?' },
+  { t: 10.4, x: 196, y: 738, see: [400, 500, 760], m: [300, 566, 680], press: 1, say: '' },
+  { t: 11.9, pic: EMPTY, x: 900, y: 620, see: [960, 385, 900] },
+  { t: 12.7, x: 960, y: 412, see: [990, 390, 760], m: [990, 330, 760], say: 'Not enough data. Now it’s sending me back.' },
+  { t: 15.7, note: 'Where a newcomer could give up' },
+  { t: 18.5, pic: DATA, x: 560, y: 660, see: [420, 500, 860], m: [286, 540, 640] },
+  { t: 19.3, x: 420, y: 596, see: [330, 540, 620], m: [286, 540, 640], say: 'There were samples here all along.' },
+  { t: 22.6, pic: AFTER, x: 300, y: 700, see: [514, 385, 1028], m: [514, 440, 1285], note: 'My suggestion', say: '' },
+  { t: 23.8, x: 110, y: 512, say: 'Oh nice. I can start from this one.', note: 'My suggestion' },
 ];
-const END = 31, LEFT_AT = 17.600;
+const END = 29, LEFT_AT = 15.7;
 const ease = k => k < .5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
 
-export function mountSample(root) {
+export function mountSample(root, ended = () => {}) {
   const film = root.querySelector('.film'), reel = root.querySelector('.reel'), pics = [...reel.querySelectorAll('img')], me = cursor(root.querySelector('.cur'));
   const button = root.querySelector('.play'), bar = root.querySelector('.track'), fill = bar.querySelector('i'), time = root.querySelector('time'), note = root.querySelector('.mark-note');
   const video = window.MOGULITH?.sampleVideo;
@@ -61,7 +61,7 @@ export function mountSample(root) {
     const next = Math.min(END, from + (performance.now() - begun) / 1000);
     watched += next - now; now = next;
     draw(now);
-    if (now >= END) { wanted = false; if (watched > END * .8) root.dataset.done = '1'; return set(false); }
+    if (now >= END) { wanted = false; if (watched > END * .8) root.dataset.done = '1'; set(false); return ended(); }
     requestAnimationFrame(frame);
   }
   function set(on) {
@@ -72,13 +72,13 @@ export function mountSample(root) {
     button.setAttribute('aria-label', button.textContent + ' the sample');
   }
   const check = () => { const on = wanted && near && !document.hidden; if (on !== playing) set(on); };
-  const flip = () => { wanted = !playing; check(); };
+  const flip = () => { root.querySelectorAll('.peek,.yours').forEach(e => e.remove()); wanted = !playing; check(); };
   button.addEventListener('click', flip);
-  film.addEventListener('click', flip);
-  slider(bar, END, () => now, s => { now = from = s; begun = performance.now(); draw(s); if (!playing) button.textContent = 'Play'; });
+  film.addEventListener('click', e => { if (!e.target.closest('.yours,.peek')) flip(); });
+  slider(bar, 'Place in the sample', () => END, () => now, s => { now = from = s; begun = performance.now(); draw(s); if (!playing) button.textContent = 'Play'; });
   new ResizeObserver(() => { if (!playing) draw(now); }).observe(film);
   document.addEventListener('visibilitychange', check);
-  if (calm) { now = 16; draw(now); }
+  if (calm) { now = 17; draw(now); }
   else { draw(0); let asked = false; button.addEventListener('click', () => { asked = true; }); onceSeen(film, .5, () => Promise.all(pics.map(p => p.decode().catch(() => {}))).then(() => { if (!asked) { wanted = true; check(); } })); }
   new IntersectionObserver(l => { near = l.at(-1).isIntersecting; check(); }).observe(film);
 }

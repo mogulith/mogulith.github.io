@@ -20,4 +20,9 @@ html:not(.js) .swap .seg{display:none}html:not(.js) .swap-pics{aspect-ratio:auto
 .order+.fine{margin-top:0;padding-top:14px;border-top:1px solid var(--line)}
 .ex-ask{margin-top:clamp(56px,6vw,88px);padding:clamp(28px,4vw,56px);border-radius:18px;background:var(--wash)}.ex-ask .lead{margin-top:12px}.ex-ask .btn{margin-top:24px}
 @media(max-width:1000px){.stuck{grid-template-columns:1fr;max-width:560px}}
-@media(max-width:600px){.swap-pics{aspect-ratio:1/1}}
+/* Phones: the left of both screens, where the words and the button are. */
+@media(max-width:600px){.swap-pics{aspect-ratio:4/3}.swap-pics img{object-position:0 100%}}
+@media(min-width:1001px){.ex-ask{display:grid;grid-template-columns:1fr auto;align-items:center}.ex-ask .btn{grid-area:1/2/3;margin:0}}
+/* The label stays on the picture, so a screenshot of it can't pass for the real thing. */
+.swap{position:relative}.swap-tag{position:absolute;margin:0;left:0;right:0;pointer-events:none;display:grid;justify-items:start;padding:0 14px;transform:translateY(calc(-100% - 14px))}
+.swap-tag span{grid-area:1/1;background:var(--ink);color:#fff;font-size:15px;font-weight:620;line-height:1.2;padding:9px 13px;border-radius:9px;transition:opacity .3s}.swap[data-now=now] .swap-tag span:last-child,.swap[data-now=next] .swap-tag span:first-child{opacity:0}html:not(.js) .swap-tag{display:none}
