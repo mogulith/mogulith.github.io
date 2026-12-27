@@ -2,7 +2,7 @@
 .ex{padding-block:clamp(28px,4vw,56px) var(--pad)}
 .hd .btn{margin-left:auto}
 .ex-note{max-width:46em;color:var(--soft)}.ex-note b{color:var(--ink);font-weight:640}
-.ex h1{max-width:17em;margin-top:clamp(24px,3vw,40px)}
+.ex h1{max-width:17em;font-size:clamp(39px,4vw,60px);margin-top:clamp(24px,3vw,40px)}
 .ex h2{font-size:clamp(27px,2.3vw,34px)}
 .swap{margin-top:clamp(28px,3vw,40px)}
 .swap .seg{background:var(--wash)}
@@ -21,7 +21,7 @@ html:not(.js) .swap .seg{display:none}html:not(.js) .swap-pics{aspect-ratio:auto
 .ex-ask{margin-top:clamp(56px,6vw,88px);padding:clamp(28px,4vw,56px);border-radius:18px;background:var(--wash)}.ex-ask .lead{margin-top:12px}.ex-ask .btn{margin-top:24px}
 @media(max-width:1000px){.stuck{grid-template-columns:1fr;max-width:560px}}
 /* Phones: the left of both screens, where the words and the button are. */
-@media(max-width:600px){.swap-pics{aspect-ratio:4/3}.swap-pics img{object-position:0 100%}}
+@media(max-width:600px){.swap-pics{aspect-ratio:4/3}.swap-pics img{object-position:0 100%}.swap-tag span:first-child{display:none}}
 @media(min-width:1001px){.ex-ask{display:grid;grid-template-columns:1fr auto;align-items:center}.ex-ask .btn{grid-area:1/2/3;margin:0}}
 /* The label stays on the picture, so a screenshot of it can't pass for the real thing. */
 .swap{position:relative}.swap-tag{position:absolute;margin:0;left:0;right:0;pointer-events:none;display:grid;justify-items:start;padding:0 14px;transform:translateY(calc(-100% - 14px))}

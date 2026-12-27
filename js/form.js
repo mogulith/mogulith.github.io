@@ -13,7 +13,8 @@ export function readLink(raw) {
   let url;
   try { url = new URL('https://' + t); } catch { return { error: 'I can’t read that one. Something like acme.com works.' }; }
   const host = url.hostname.toLowerCase();
-  if (!host.includes('.')) return { error: /^[a-z0-9-]{2,40}$/.test(host) && host !== 'localhost' ? `Nearly. Add the ending too, like ${host}.com or ${host}.ai.` : 'I need a link I can open, something like acme.com.' };
+  if (!host.includes('.')) return { error: /^[a-z0-9-]{2,40}$/.test(host) && host !== 'localhost' ? `Almost. Add the ending too, like ${host}.com or ${host}.ai.` : 'I need a link I can open, something like acme.com.' };
+  if (/^www\.[^.]+$/.test(host)) return { error: `Almost. Add the ending too, like ${host.slice(4)}.com or ${host.slice(4)}.ai.` };
   if (/^[\d.]+$/.test(host)) return { error: 'I need a link anyone can open, something like acme.com.' };
   if (url.username || host.length > 253 || !/^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+([a-z]{2,24}|xn--[a-z0-9-]{2,59})$/.test(host)) return { error: 'I can’t read that one. Something like acme.com works.' };
   const tail = (url.pathname === '/' ? '' : url.pathname) + url.search + url.hash;
@@ -26,7 +27,7 @@ export function readEmail(raw) {
   if (!t) return { error: 'I need your email, so I know where to send the video.' };
   if (/\s/.test(t)) return { error: 'I just need the address, with no spaces in it.' };
   if (!t.includes('@')) return { error: 'There’s no @ in that one. Have another look?' };
-  if (!/^[^@,;:<>()"\\]{1,64}@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,24}$/i.test(t) || t.includes('..')) return { error: 'Something’s off after the @. It should end like acme.com.' };
+  if (!/^[^@,;:<>()"\\]{1,64}@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,24}$/i.test(t) || t.includes('..')) return { error: 'That doesn’t look right. It should look like you@acme.com.' };
   const slip = SLIPS[t.toLowerCase().split('.').pop()];
   if (slip) return { error: `Did you mean ${t.replace(/[^.]+$/, slip)}?` };
   return { email: t };
@@ -76,10 +77,11 @@ function takeLink(form) {
   form.link = r.href;
   const id = 'email' + ++count;
   form.step = 'email';
-  form.innerHTML = `<p class="got"><span>Your link is <b></b></span><button type="button" class="text-btn">Change the link</button></p>
+  form.innerHTML = `<p class="got"><span>Your link is <b></b></span><button type="button" class="text-btn change">Change the link</button></p>
     <label for="${id}">Where should I send the video?</label>
     <div class="ask-row"><input id="${id}" name="email" type="email" autocomplete="email" placeholder="you@yourcompany.com" aria-describedby="err-${id}"><button class="btn">Send my video here</button></div>
-    <p class="ask-err" id="err-${id}" role="alert"></p><p class="where">It goes into a private Google Form that only I can read, with your time zone, the link that brought you here and a random visit number. No mailing list, and I won’t chase you.</p>`;
+    <p class="ask-err" id="err-${id}" role="alert"></p><p class="where">Only I see this. No mailing list, and I won’t chase you.</p>
+    <details class="where"><summary>What gets saved?</summary>Your link, your email, your time zone, the page or advert that sent you here, and a random visit number. It’s kept in a private Google Form.</details>`;
   form.querySelector('b').textContent = r.host;
   form.querySelector('.text-btn').onclick = () => { form.typed = form.querySelector('input').value; form.step = ''; form.innerHTML = form.first; const i = form.querySelector('input'); i.value = r.href.replace(/^https:\/\//, ''); i.focus(); };
   const input = form.querySelector('input');
@@ -91,18 +93,19 @@ async function takeEmail(form) {
   if (r.error) return complain(form, r.error);
   if (button.disabled) return;
   told.email = r.email; told.link = form.link;
-  button.disabled = true; button.textContent = 'Sending…';
+  const change = form.querySelector('.change');
+  button.disabled = change.disabled = true; button.textContent = 'Sending…';
   if (await send()) return finish(form);
-  button.disabled = false; button.textContent = 'Try again';
+  button.disabled = change.disabled = false; button.textContent = 'Try again';
   complain(form, 'That didn’t go through. Check your connection and try again.');
 }
 function finish(from) {
-  document.documentElement.dataset.sent = '1'; dispatchEvent(new Event('mogulith-sent'));
+  document.documentElement.dataset.sent = from.id || 'top'; dispatchEvent(new Event('mogulith-sent'));
   // The other form becomes a thank-you too, unless there's something different in it.
   forms = forms.filter(form => {
-    const other = form.step === 'email' ? form.link : form.querySelector('input').value.trim();
+    const typed = form.step === 'email' ? form.link : form.querySelector('input').value.trim(), other = typed && (readLink(typed).href || typed);
     if (form !== from && other && other !== from.link) return true;
-    const n = ++count, done = make(`<div class="done"><h3 tabindex="-1">I’ve got it. Thank you.</h3><p>The video will come to <b></b>. If it isn’t there after three working days, <a href="https://www.linkedin.com/company/mogulith" target="_blank" rel="noopener">message Mogulith on LinkedIn</a>. If you have another minute, these help me look in the right place.</p>
+    const n = ++count, done = make(`<div class="done"><h3 tabindex="-1">Sent. Thank you.</h3><p>The video will come to <b></b>. If it isn’t there after three working days, <a href="https://www.linkedin.com/company/mogulith" target="_blank" rel="noopener">message Mogulith on LinkedIn</a>. If you have another minute, these help me look in the right place.</p>
       ${picks('open' + n, 'Can people sign up without talking to you?', ['Yes', 'Not yet'])}
       ${picks('pay' + n, 'Does anybody pay you for it yet?', ['Yes', 'Not yet'])}
       ${picks('need' + n, 'Do I need anything to get past sign-up?', ['No', 'A file or data', 'An invite'])}
@@ -119,7 +122,7 @@ function finish(from) {
     };
     form.replaceWith(done);
     done.parentElement.querySelector('.why')?.setAttribute('hidden', '');
-    if (form === from) done.querySelector('h3').focus({ preventScroll: true });
+    if (form === from) { done.scrollIntoView({ block: done.offsetHeight > innerHeight * .8 ? 'start' : 'center' }); done.querySelector('h3').focus({ preventScroll: true }); }
     return false;
   });
   document.documentElement.classList.toggle('all-sent', !forms.length);

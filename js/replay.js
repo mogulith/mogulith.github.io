@@ -1,12 +1,12 @@
 // Plays the visitor's own visit back to them at the end of the page, with what I'd have noticed and one guess about why.
 // Everything here stays in this tab's memory. Nothing is saved or sent, unless the visitor keeps the picture themselves.
-import { cursor, calm, clock, slider } from './cursor.js?v=7';
+import { cursor, calm, clock, slider } from './cursor.js?v=8';
 
-export function mountReplay(root, live) {
+export function mountReplay(root) {
   const main = document.querySelector('main'), parts = [...document.querySelectorAll('[data-part]')].filter(p => !p.contains(root)), frameWide = () => document.documentElement.clientWidth;
   const at = id => parts.findIndex(p => p.id === id), asks = at('questions');
   const film = [], stay = parts.map(() => 0), did = { opened: [], form: false, at: {} };
-  let t = 0, last = 0, mouse = null, width = frameWide(), resting = false; // resting: the visitor is looking at the replay, so nothing is recorded
+  let t = 0, last = 0, mouse = null, width = frameWide(), made = -1, cut = null, old = null, resting = false; // resting: the visitor is looking at the replay, so nothing is recorded
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mouse = [e.clientX, e.clientY]; }, { passive: true });
   const boxed = e => { if (!e.target.matches('input')) return; did.form = true; did.at[0] ??= t + .15; };
   ['pointerdown', 'input'].forEach(n => document.querySelector('.hero [data-ask]')?.addEventListener(n, boxed)); // passing by with the Tab key doesn't count
@@ -18,14 +18,15 @@ export function mountReplay(root, live) {
     if (document.hidden) return;
     const k = partNow(); if (k >= 0) resting = false;   // back on the page: the recording carries on, and the replay is made again at the end
     if (resting) return;
-    if (k >= 0 && Math.abs(frameWide() - width) > 40) { width = frameWide(); film.length = 0; stay.fill(0); did.at = {}; t = 0; } // turned or resized: start again
+    if (k >= 0 && Math.abs(frameWide() - width) > 40) { // turned or resized: start again, unless it was straight back
+      if (old && !cut && t < 4 && Math.abs(frameWide() - old.width) <= 40) { ({ width, t, made, cut } = old); film.splice(0, Infinity, ...old.film); old.stay.forEach((s, i) => { stay[i] = s; }); did.at = old.at; old = null; root.classList.toggle('ready', !!cut); fit(); }
+      else { old = { width, t, made, cut, film: film.slice(), stay: [...stay], at: did.at }; width = frameWide(); film.length = 0; stay.fill(0); did.at = {}; t = 0; made = -1; cut = null; root.classList.remove('ready'); }
+    }
     t += gap;
     const y = Math.round(scrollY), prev = film.at(-1), [x, m] = mouse || [innerWidth * .5, innerHeight * .5];
     if (k >= 0) stay[k] += gap;
     if (!prev || prev.y !== y || prev.x !== x || prev.m !== m || prev.k !== k) film.push({ t, y, x, m, k });
     if (film.length > 6000) film.splice(1, 1000);
-    live.lastElementChild.textContent = clock(t);
-    if (!live.classList.contains('on') && notes().length) live.classList.add('on');
     const far = root.parentElement.getBoundingClientRect().top; if (root.hidden && far > -innerHeight && far < innerHeight * 1.7) open();
   }, 100);
 
@@ -37,13 +38,12 @@ export function mountReplay(root, live) {
     if (!root.hidden || Math.abs(frameWide() - width) > 40 || !notes().length) return;   // came straight here, or turned the phone since: nothing to show
     put(false); shape();
   }
-  let rest, made = -1; // made: how long the visit was when the replay was last put together
+  let rest; // made: how long the visit was when the replay was last put together. cut: that replay
   new IntersectionObserver(l => { clearTimeout(rest); if (l.at(-1).isIntersecting) rest = setTimeout(() => { resting = true; if (t > made + .5) ready(); }, 900); }, { threshold: .6 }).observe(view);
-  live.addEventListener('click', open);
 
-  const long = (s, big) => { const n = Math.round(s), w = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] || String(n); return (big ? w[0].toUpperCase() + w.slice(1) : w) + (n === 1 ? ' second' : ' seconds'); };
+  const long = s => { const n = Math.round(s), w = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] || String(n); return w + (n === 1 ? ' second' : ' seconds'); };
   const sent = () => document.documentElement.dataset.sent;
-  const seenAll = () => document.getElementById('sample').dataset.done, tried = () => document.getElementById('stage').dataset.tried;
+  const seenAll = () => document.getElementById('sample').dataset.done, tried = () => document.getElementById('stage').dataset.used;
   // One note for each part, at the end of the longest run in it, once there's something to notice. Five at most.
   function notes() {
     const runs = []; film.forEach((f, n) => { const r = runs.at(-1), to = film[n + 1]?.t ?? t; r?.k === f.k ? r.to = to : runs.push({ k: f.k, from: f.t, to }); }); // k is -1 where the page's end begins
@@ -55,14 +55,14 @@ export function mountReplay(root, live) {
   // What each part of the visit gets as a note. Parts with nothing to say get none.
   function note(i, longest) {
     const id = parts[i].id, s = stay[i];
-    if (i === 0 && sent()) return 'You sent me your link.';
+    if (i === 0 && sent() === 'top') return 'You sent me your link.';
     if (i === 0 && did.form) return 'You went to the box, then moved on.';
     if (i === 0 && seenAll()) return 'You watched the whole sample.';
-    if (id === 'fi' && tried()) return `You tried the form yourself, for ${long(s)}.`;
+    if (id === 'fi' && tried()) return 'You tried the form yourself.';
     if (id === 'questions' && did.opened.length) return `You opened “${did.opened[0]}”`;
     if (longest && t > 2.5 && stay.filter(n => n > .3).length > 1) return s < 1.5 ? 'You slowed down here.' : `You stayed here the longest, ${long(s)}.`;
     if (s < 1.6) return '';
-    return i === 0 ? `You gave the first screen ${long(s)}.` : { fi: `You gave Fi Money ${long(s)}.`, job: `You gave the paid job ${long(s)}.`, pranav: `${long(s, 1)} on me. Fair enough.`, questions: `You gave the questions ${long(s)}.` }[id] || `You gave Claude’s list ${long(s)}.`;
+    return i === 0 ? `You gave the first screen ${long(s)}.` : { fi: `You gave Fi Money ${long(s)}.`, job: `You gave the paid job ${long(s)}.`, pranav: `You gave the part about me ${long(s)}.`, questions: `You gave the questions ${long(s)}.` }[id] || `You gave Claude’s list ${long(s)}.`;
   }
   // The end: one thing I saw, and one guess about why.
   function guess(longest) {
@@ -71,15 +71,15 @@ export function mountReplay(root, live) {
     if (did.form) return ['You went to the box and didn’t send it.', 'My guess is you weren’t sure what you’d be signing up for. It’s one video, and no call.'];
     if (did.opened.length) return [`You opened “${told}”`, 'My guess is that this question was on your mind when you arrived.'];
     if (t < 35 && stay[longest] < 8) return ['You got to the end quickly.', 'My guess is nothing gave you a reason to stop. That would be my problem to fix.'];
-    return { fi: ['You stayed longest on Fi Money.', 'My guess is you wanted to know if that number’s real. Ask me about it.'], job: ['You stayed longest on the paid job.', 'My guess is you were working out what it would cost you.'],
+    return { fi: ['You stayed longest on Fi Money.', 'My guess is you wanted to know how I did it. Ask me on the call.'], job: ['You stayed longest on the paid job.', 'My guess is you were working out what it would cost you.'],
       pranav: ['You stayed longest on the part about me.', 'My guess is you were deciding if one person is enough.'], questions: ['You stayed longest on the questions.', 'My guess is yours wasn’t there.'] }[id]
-      || (longest ? ['You stayed longest on what Claude said.', 'My guess is you’ve already asked it about your own product.'] : ['You stayed longest on the first screen.', seenAll() ? 'My guess is you were picturing it done to your product.' : 'My guess is you were deciding if this was worth your time.']);
+      || (longest ? ['You stayed longest on what Claude said.', 'My guess is you’ve already asked it about your own product.'] : ['You stayed longest on the first screen.', seenAll() ? 'My guess is you were imagining this for your product.' : 'My guess is you were deciding if this was worth your time.']);
   }
 
   // A copy of the page, laid out at the width it was visited at and shrunk to fit. `put` moves it to one moment of the visit.
   function copyInto(page, cur, scale) {
     const copy = main.cloneNode(true), me = cursor(cur), top = document.querySelector('.hd').offsetHeight;
-    copy.querySelectorAll('#send,.cur,.sr,.yours,.peek').forEach(e => e.remove());
+    copy.querySelectorAll('#send,.cur,.sr,.yours').forEach(e => e.remove());
     copy.removeAttribute('id'); copy.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
     copy.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });
     copy.querySelectorAll('[name]').forEach(i => i.removeAttribute('name'));
@@ -91,7 +91,7 @@ export function mountReplay(root, live) {
   // The replay at the end. It's put together when the visitor rests on it, and again if they went back to the page in between.
   const time = root.querySelector(':scope > .film-bar time'), button = root.querySelector(':scope > .film-bar .play'), bar = root.querySelector(':scope > .film-bar .track'), fill = bar.querySelector('i');
   const before = 1.8, hold = 2.1; // for each note: the three seconds before it, played in 1.8, then a stop long enough to read it
-  let cut = null, now = 0, playing = false, begun = 0;
+  let now = 0, playing = false, begun = 0;
   const length = () => cut ? cut.marks.length * (before + hold) : 1;
   const show = s => {
     const n = Math.min(cut.marks.length - 1, Math.floor(s / (before + hold))), mark = cut.marks[n], into = s - n * (before + hold), from = Math.max(0, mark.t - 3), v = into < before ? from + (mark.t - from) * into / before : mark.t, say = into < before ? '' : mark.say;
@@ -99,7 +99,7 @@ export function mountReplay(root, live) {
     cut.put(next ? { y: f.y + (next.y - f.y) * mix, x: f.x + (next.x - f.x) * mix, m: f.m + (next.m - f.m) * mix } : f);
     cut.me.say(say); time.textContent = clock(v); fill.style.width = s / length() * 100 + '%'; bar.setAttribute('aria-valuenow', Math.round(s)); bar.setAttribute('aria-valuetext', say || clock(v));
   };
-  const frame = () => { if (!playing) return; now = Math.min(length(), (performance.now() - begun) / 1000); show(now); if (now >= length()) { set(false); finish(); } else requestAnimationFrame(frame); };
+  const frame = () => { if (!playing || !cut) return; now = Math.min(length(), (performance.now() - begun) / 1000); show(now); if (now >= length()) { set(false); finish(); } else requestAnimationFrame(frame); };
   const set = on => { playing = on && !!cut; if (playing) { if (now >= length()) now = 0; begun = performance.now() - now * 1000; frame(); } button.textContent = playing ? 'Pause' : cut && now >= length() ? 'Play again' : 'Play'; };
   const finish = () => { lead.innerHTML = '<b></b> <span></span>'; lead.firstChild.textContent = cut.saw; lead.lastChild.textContent = cut.why; };
   const read = () => { cut.marks = notes(); [cut.saw, cut.why] = guess(stay.indexOf(Math.max(...stay))); };
@@ -119,30 +119,12 @@ export function mountReplay(root, live) {
   root.querySelector('.rp-save').addEventListener('click', () => { if (cut) keep(cut.marks, cut.total, cut.saw, cut.why); });
   addEventListener('mogulith-sent', () => { if (!cut) return; read(); if (now >= length() || !playing) { now = Math.min(now, length()); finish(); show(now); } });
   // The replay is a copy of the page at the width it was visited at. It steps aside while the window is another width, and comes back with it.
-  addEventListener('resize', () => {
+  function fit() {
     if (!cut) return;
     const fits = Math.abs(frameWide() - cut.wide) <= 40;
     if (!fits) { set(false); if (!root.hidden) { put(true); lead.textContent = firstWords[1]; } } else { if (root.hidden) put(false); shape(); show(now); }
-  });
-
-  // The visit so far, played inside the sample's own frame. Only the moments where something moved, in about six seconds.
-  const moved = () => film.length > 14 && Math.abs(frameWide() - width) <= 40;
-  function peek(box) {
-    const wrap = document.createElement('div'); wrap.className = 'peek';
-    wrap.innerHTML = '<div class="rp-view"><div class="rp-page"></div><div class="cur quiet"><svg><use href="#arrow"/></svg><p></p></div></div><p class="mark-note on">This is you. It never leaves your browser.</p>';
-    box.append(wrap);
-    const seen = wrap.firstChild, scale = Math.min(box.clientWidth / width, box.clientHeight / innerHeight), w = width * scale, h = innerHeight * scale;
-    Object.assign(seen.style, { width: w + 'px', height: h + 'px', left: (box.clientWidth - w) / 2 + 'px', top: (box.clientHeight - h) / 2 + 'px' });
-    const { me, put } = copyInto(wrap.querySelector('.rp-page'), wrap.querySelector('.cur'), () => scale), moves = film.slice(), long = Math.min(6, moves.length * .1), start = performance.now();
-    const go = () => {
-      if (!wrap.isConnected) return;
-      const v = Math.min(1, (performance.now() - start) / 1000 / long) * (moves.length - 1), i = Math.floor(v), f = moves[i], n = moves[i + 1] || f, mix = v - i;
-      put({ y: f.y + (n.y - f.y) * mix, x: f.x + (n.x - f.x) * mix, m: f.m + (n.m - f.m) * mix });
-      if (v < moves.length - 1) return requestAnimationFrame(go);
-      me.say(note(0) || 'You stopped here.'); wrap.lastChild.textContent = 'That was you. Now let me visit your product.';
-    };
-    go();
   }
+  addEventListener('resize', fit);
 
   // Draws the whole visit as one orange line down a small copy of the page, and hands it over as a picture.
   async function keep(marks, total, saw, why) {
@@ -185,5 +167,5 @@ export function mountReplay(root, live) {
     const blob = await new Promise(r => c.toBlob(r, 'image/png')), a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'your-visit-to-mogulith.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }
-  return { open, moved, peek };
+  return open;
 }

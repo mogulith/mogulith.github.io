@@ -1,6 +1,6 @@
 // The sample on the first screen: a first visit to Datawrapper, told with real pictures of it, a moving view and a cursor.
 // To use a real recording instead, set `sampleVideo` in js/config.js to the address of an .mp4 file.
-import { cursor, calm, clock, onceSeen, slider } from './cursor.js?v=7';
+import { cursor, calm, clock, onceSeen, slider } from './cursor.js?v=8';
 
 const W = 1512, H = 771;
 // t = seconds. pic = which picture. x,y = where the cursor goes. see = middle of the view and how much of the page's width it shows. m = another middle for phones.
@@ -69,16 +69,16 @@ export function mountSample(root, ended = () => {}) {
     if (on) { if (now >= END) now = 0; from = now; begun = performance.now(); pressed = -1; root.dataset.played = '1'; frame(); }
     root.classList.toggle('playing', on);
     button.textContent = on ? 'Pause' : now >= END ? 'Play again' : 'Play';
-    button.setAttribute('aria-label', button.textContent + ' the sample');
+    button.setAttribute('aria-label', { Play: 'Play the sample', Pause: 'Pause the sample' }[button.textContent] || 'Play the sample again');
   }
   const check = () => { const on = wanted && near && !document.hidden; if (on !== playing) set(on); };
-  const flip = () => { root.querySelectorAll('.peek,.yours').forEach(e => e.remove()); wanted = !playing; check(); };
+  const flip = () => { root.querySelector('.yours')?.remove(); wanted = !playing; check(); };
   button.addEventListener('click', flip);
-  film.addEventListener('click', e => { if (!e.target.closest('.yours,.peek')) flip(); });
+  film.addEventListener('click', flip);
   slider(bar, 'Place in the sample', () => END, () => now, s => { now = from = s; begun = performance.now(); draw(s); if (!playing) button.textContent = 'Play'; });
   new ResizeObserver(() => { if (!playing) draw(now); }).observe(film);
   document.addEventListener('visibilitychange', check);
-  if (calm) { now = 17; draw(now); }
+  if (calm) draw(17); // a still of the moment that matters. Pressing Play starts from the beginning
   else { draw(0); let asked = false; button.addEventListener('click', () => { asked = true; }); onceSeen(film, .5, () => Promise.all(pics.map(p => p.decode().catch(() => {}))).then(() => { if (!asked) { wanted = true; check(); } })); }
   new IntersectionObserver(l => { near = l.at(-1).isIntersecting; check(); }).observe(film);
 }
