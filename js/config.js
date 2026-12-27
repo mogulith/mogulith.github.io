@@ -8,5 +8,7 @@ window.MOGULITH = {
     answers: "entry.1611826002"
   },
   // A real recording to show on the first screen, such as "img/sample.mp4". Empty = the animated sample.
-  sampleVideo: ""
+  sampleVideo: "",
+  // The line under the real recording.
+  sampleCaption: ""
 };

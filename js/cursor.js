@@ -13,8 +13,15 @@ export function cursor(el) {
     words.style.left = Math.max(8 - at.x, dx) + 'px'; words.style.top = (up ? -10 - h : 22) + 'px';
     words.style.borderRadius = !right && !left ? '14px' : up ? (left ? '14px 14px 4px 14px' : '14px 14px 14px 4px') : left ? '14px 4px 14px 14px' : '4px 14px 14px 14px';
   }
+  // A wrapped label keeps the full 236px and leaves an empty right half, so shrink it to its longest line.
+  function fit() {
+    words.style.width = '';
+    const range = document.createRange(); range.selectNodeContents(words);
+    const k = words.getBoundingClientRect().width / words.offsetWidth || 1, pad = parseFloat(getComputedStyle(words).paddingLeft) * 2;
+    words.style.width = Math.ceil(range.getBoundingClientRect().width / k + pad) + 1 + 'px';
+  }
   const me = {
-    say(text) { if (text && words.textContent !== text) { words.textContent = text; size = [words.offsetWidth, words.offsetHeight]; place(); } el.classList.toggle('quiet', !text); },
+    say(text) { if (text && words.textContent !== text) { words.textContent = text; fit(); size = [words.offsetWidth, words.offsetHeight]; place(); } el.classList.toggle('quiet', !text); },
     jump(x, y, up = false) { at = { x, y }; above = up; el.style.transform = `translate(${x}px,${y}px)`; if (size[0]) place(); },
     async to(x, y, ms = 650) {
       if (calm) return me.jump(x, y);
