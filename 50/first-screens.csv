@@ -27,7 +27,7 @@ rank,product,address,first_screen,headline,box_text,ready_examples,next_after_ma
 26,Arena,lmarena.ai,box,"Every AI, one app",Ask anything...,Create a landing page; Make a game; Build a 3D scene,,
 27,QuillBot,quillbot.com,box,Create something great today,"Write, paste, upload, or start with an action below",Create a pitch deck for a SaaS...; Create a resume for a business internship...; Create an Instagram post announcing a...,,
 28,Higgsfield,higgsfield.ai,gallery,Christmas sale up to 70% off (largest words in view),,,not tested,Sale banner over a gallery; button: Get started
-29,Hugging Face,huggingface.co,pitch,The AI community building the future.,,,"directory of apps, no account asked",Button: Explore AI Apps
+29,Hugging Face,huggingface.co,pitch,The AI community building the future.,,,directory of apps,Button: Explore AI Apps
 30,TurboScribe,turboscribe.ai,pitch,Unlimited audio & video transcription,,,sign-up,Main button carries the Google sign-up; not clicked
 31,Meta AI,meta.ai,box,"Meta AI, the personal assistant that helps you shop",Ask Meta AI anything...,none,,Last words of headline rotate
 32,Emochi,emochi.com,gallery,Anything can happen next.,,,not tested,
@@ -40,7 +40,7 @@ rank,product,address,first_screen,headline,box_text,ready_examples,next_after_ma
 39,ZeroGPT,zerogpt.com,box,"Trusted GPT-6, ChatGPT and AI Detector tool by ZeroGPT",Enter text to check for AI and ChatGPT Plagiarism,says exactly what to put in,,
 40,OpenRouter,openrouter.ai,pitch,The future is multi-model,,,sign-in,Button: Get API key
 41,Picsart,picsart.com,box,Make the work you want to share,Describe what you want to create...,"""Inspire me"" button",,A sale pop-up covers the page first; the box sits low in the window
-42,SeaArt,seaart.ai,box,All-in-One AI Creation Platform & Community,What do you want to create?,none,,"Read from page text, no picture kept"
+42,SeaArt,seaart.ai,box,All-in-One AI Creation Platform & Community,What do you want to create?,"3 kinds of shot, e.g. 360° Orbit Shot",,First read from page text; a picture was saved after the second pass
 43,Venice,venice.ai,box,Ask anything,Ask me anything privately...,category chips only,,
 44,Google Antigravity,antigravity.google,pitch,The agent-first platform for how you build and work,,,download,Second button: Open web app
 45,Adot,adot.ai,box,무엇이 궁금하세요? (What would you like to know?),에이닷올에게 물어보세요 (Ask Adot All),"Six full example questions, e.g. write a year-end card to people I'm grateful to; which days are holidays in 2027",,
