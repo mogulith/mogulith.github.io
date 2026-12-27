@@ -33,5 +33,14 @@ export function cursor(el) {
   };
   return me;
 }
+// A film's bar: click it, drag it, or use the arrow keys. `go` gets a second between 0 and `length`.
+export function slider(track, length, now, go) {
+  const put = s => go(Math.max(0, Math.min(length, s)));
+  const at = e => { const r = track.getBoundingClientRect(); put((e.clientX - r.left) / r.width * length); };
+  track.tabIndex = 0; track.setAttribute('role', 'slider'); track.setAttribute('aria-valuemin', 0); track.setAttribute('aria-valuemax', Math.round(length));
+  track.addEventListener('pointerdown', e => { track.setPointerCapture(e.pointerId); at(e); });
+  track.addEventListener('pointermove', e => { if (track.hasPointerCapture(e.pointerId)) at(e); });
+  track.addEventListener('keydown', e => { const to = { ArrowLeft: now() - 2, ArrowDown: now() - 2, ArrowRight: now() + 2, ArrowUp: now() + 2, Home: 0, End: length }[e.key]; if (to !== undefined) { e.preventDefault(); put(to); } });
+}
 // Runs something once, the first time enough of it is on screen.
 export const onceSeen = (el, threshold, run) => new IntersectionObserver((l, o) => { if (l.some(e => e.isIntersecting)) { o.disconnect(); run(); } }, { threshold }).observe(el);

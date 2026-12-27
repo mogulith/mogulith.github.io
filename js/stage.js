@@ -1,5 +1,5 @@
 // The old Fi Money setup and the new one. A cursor shows both once, then the visitor can try them.
-import { cursor, calm, wait, onceSeen } from './cursor.js?v=4';
+import { cursor, calm, wait, onceSeen } from './cursor.js?v=5';
 
 export function mountStage(stage) {
   const box = stage.querySelector('.stage-mid'), me = cursor(stage.querySelector('#cur')), score = stage.querySelector('#score b'), ticks = stage.querySelector('#ticks');
@@ -21,7 +21,7 @@ export function mountStage(stage) {
     stage.dataset.now = which; stage.classList.remove('left-it'); turnOn(false);
     tabs.forEach(b => b.setAttribute('aria-pressed', b.dataset.show === which));
     old.inert = which !== 'before'; fresh.inert = which !== 'after';
-    much.value = ''; pick(dates); confirm.disabled = true; confirm.textContent = 'Confirm';
+    much.value = ''; pick(dates); confirm.disabled = true; confirm.textContent = 'Confirm'; pick(chips, chips[1]); rule.textContent = chips[1].textContent;
   }
 
   async function demo() {
@@ -41,19 +41,21 @@ export function mountStage(stage) {
     stage.classList.remove('demo'); again.textContent = 'Watch it again';
   }
   // The moment somebody touches it, the show is over and it's theirs.
-  const mine = () => { if (stage.classList.contains('demo') || run) { run++; } stage.classList.remove('demo', 'left-it'); stage.dataset.tried = '1'; again.textContent = 'Watch it again'; me.say(''); };
-  const think = (name, words, fx) => { me.jump(...spot(name, fx), true); stage.classList.add('demo'); me.say(words); };
+  const mine = (touched = true) => { run++; stage.classList.remove('demo', 'left-it'); if (touched) stage.dataset.tried = '1'; again.textContent = 'Watch it again'; me.say(''); };
+  const think = (name, words, fx) => { me.jump(...spot(name, fx)); stage.classList.add('demo'); me.say(words); };
 
   tabs.forEach(b => b.addEventListener('click', () => { mine(); show(b.dataset.show); }));
-  again.addEventListener('click', () => { if (stage.classList.contains('demo') && again.textContent === 'Stop') { mine(); delete stage.dataset.tried; } else demo(); });
-  old.addEventListener('focusin', () => { if (stage.classList.contains('demo') && !much.value) mine(); });
+  again.addEventListener('click', () => { if (stage.classList.contains('demo') && again.textContent === 'Stop') mine(false); else demo(); });
+  old.addEventListener('focusin', () => { if (stage.classList.contains('demo') && !much.value) mine(false); });
   old.addEventListener('pointerdown', () => { if (stage.classList.contains('demo')) { mine(); show('before'); } });
   fresh.addEventListener('pointerdown', () => { if (stage.classList.contains('demo') && !stage.classList.contains('is-on')) mine(); });
-  old.addEventListener('submit', e => { e.preventDefault(); if (confirm.disabled) return; confirm.textContent = 'Confirmed'; think('date', `And if I don’t have ₹${much.value} on the ${dates.find(d => d.ariaPressed === 'true').textContent}?`); });
+  old.addEventListener('submit', e => { e.preventDefault(); if (confirm.disabled) return; confirm.textContent = 'Confirmed'; think('amount', `And if I don’t have ₹${much.value} on the ${dates.find(d => d.ariaPressed === 'true').textContent}?`, .45); });
   const ready = () => { stage.classList.remove('demo'); me.say(''); confirm.textContent = 'Confirm'; confirm.disabled = !(+much.value > 0 && dates.some(d => d.getAttribute('aria-pressed') === 'true')); };
-  much.addEventListener('input', () => { much.value = much.value.replace(/\D/g, ''); ready(); });
-  dates.forEach(d => d.addEventListener('click', () => { pick(dates, d); ready(); }));
-  chips.forEach(c => c.addEventListener('click', () => { pick(chips, c); rule.textContent = c.textContent; }));
+  much.addEventListener('input', () => { stage.dataset.tried = '1'; much.value = much.value.replace(/\D/g, ''); ready(); });
+  dates.forEach(d => d.addEventListener('click', () => { stage.dataset.tried = '1'; pick(dates, d); ready(); }));
+  const leave = old.querySelector('.x');
+  leave.addEventListener('click', async () => { mine(); const mineNow = run; stage.classList.add('left-it'); think('close', 'I’ll do this later.'); await wait(1900); if (run === mineNow) { stage.classList.remove('demo'); me.say(''); show('before'); } });
+  chips.forEach(c => c.addEventListener('click', () => { stage.dataset.tried = '1'; pick(chips, c); rule.textContent = c.textContent; }));
   on.addEventListener('click', () => { const was = stage.classList.contains('is-on'); mine(); turnOn(!was); });
 
   show('before'); me.say('');

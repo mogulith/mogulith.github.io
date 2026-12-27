@@ -8,6 +8,6 @@ Plain HTML, CSS and JavaScript, with no build step. To see it on your own comput
 - `js/config.js` says where enquiries go. Put the address of a real recording in `sampleVideo` and it replaces the animated sample on the first screen.
 - `js/sample.js` is the animated sample. `js/stage.js` is the Fi Money setup. `js/form.js` is the form. `js/replay.js` plays the visitor's own visit back at the end and can draw it as a picture. Nothing from it is saved or sent.
 - `css/site.css` holds the main colour (`--hot`). The logo is the `#mark` symbol in `index.html`.
-- The `?v=4` after file names makes browsers fetch the new files. When you change a CSS or JavaScript file, raise that number everywhere it appears.
+- The `?v=5` after file names makes browsers fetch the new files. When you change a CSS or JavaScript file, raise that number everywhere it appears.
 
 Archivo is included under the SIL Open Font License. The screenshots in `img/sample` are of Datawrapper's public site, used as an example. Datawrapper isn't a client.

@@ -19,11 +19,12 @@ export function readLink(raw) {
   const tail = (url.pathname === '/' ? '' : url.pathname) + url.search + url.hash;
   const slip = SLIPS[host.split('.').pop()];
   if (slip) return { error: `Did you mean ${host.replace(/[^.]+$/, slip)}?` };
-  return { href: 'https://' + host + tail, host: host.replace(/^www\./, '') };
+  return { href: 'https://' + host + (url.port ? ':' + url.port : '') + tail, host: host.replace(/^www\./, '') };
 }
 export function readEmail(raw) {
-  const t = String(raw || '').trim().replace(/\s+/g, '').replace(/^mailto:/i, '');
+  const t = String(raw || '').trim().replace(/^mailto:/i, '');
   if (!t) return { error: 'I need an address, or the video has nowhere to go.' };
+  if (/\s/.test(t)) return { error: 'I just need the address, with no spaces in it.' };
   if (!t.includes('@')) return { error: 'There’s no @ in that one. Have another look?' };
   if (!/^[^@,;:<>()"\\]{1,64}@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,24}$/i.test(t) || t.includes('..')) return { error: 'Something’s off after the @. It should end like acme.com.' };
   const slip = SLIPS[t.toLowerCase().split('.').pop()];
@@ -78,11 +79,11 @@ function takeLink(form) {
   form.innerHTML = `<p class="got"><span>Looking at <b></b></span><button type="button" class="text-btn">Change the link</button></p>
     <label for="${id}">Where should I send the video?</label>
     <div class="ask-row"><input id="${id}" name="email" type="email" autocomplete="email" placeholder="you@yourcompany.com"><button class="btn">Send it here</button></div>
-    <p class="ask-err" role="alert"></p><p class="where">Your link and email go into a private Google Form that only I can read.</p>`;
+    <p class="ask-err" role="alert"></p><p class="where">It goes into a private Google Form that only I can read, with your time zone and the page that sent you here. No mailing list, and I won’t chase you.</p>`;
   form.querySelector('b').textContent = r.host;
-  form.querySelector('.text-btn').onclick = () => { form.step = ''; form.innerHTML = form.first; const i = form.querySelector('input'); i.value = r.href.replace(/^https:\/\//, ''); i.focus(); };
+  form.querySelector('.text-btn').onclick = () => { form.typed = form.querySelector('input').value; form.step = ''; form.innerHTML = form.first; const i = form.querySelector('input'); i.value = r.href.replace(/^https:\/\//, ''); i.focus(); };
   const input = form.querySelector('input');
-  input.value = told.email;
+  input.value = form.typed || told.email;
   input.focus({ preventScroll: true });
 }
 async function takeEmail(form) {
@@ -97,8 +98,11 @@ async function takeEmail(form) {
 }
 function finish(from) {
   document.documentElement.dataset.sent = '1';
-  for (const form of forms) {
-    const n = ++count, done = make(`<div class="done"><h3 tabindex="-1">I’ve got it. Thank you.</h3><p>The video will come to <b></b>. If you have another minute, these help me look in the right place.</p>
+  // The other form becomes a thank-you too, unless there's something different in it.
+  forms = forms.filter(form => {
+    const other = form.step === 'email' ? form.link : form.querySelector('input').value.trim();
+    if (form !== from && other && other !== from.link) return true;
+    const n = ++count, done = make(`<div class="done"><h3 tabindex="-1">I’ve got it. Thank you.</h3><p>The video will come to <b></b>. If it isn’t there after three working days, <a href="https://www.linkedin.com/company/mogulith" target="_blank" rel="noopener">message Mogulith on LinkedIn</a>. If you have another minute, these help me look in the right place.</p>
       ${picks('open' + n, 'Can people sign up without talking to you?', ['Yes', 'Not yet'])}
       ${picks('pay' + n, 'Does anybody pay you for it yet?', ['Yes', 'Not yet'])}
       ${picks('need' + n, 'Do I need anything to get past sign-up?', ['No', 'A file or data', 'An invite'])}
@@ -114,7 +118,9 @@ function finish(from) {
       else { button.disabled = false; button.textContent = 'Try again'; done.querySelector('.ask-err').textContent = 'That didn’t go through, but I do have your link and email.'; }
     };
     form.replaceWith(done);
+    done.parentElement.querySelector('.why')?.setAttribute('hidden', '');
     if (form === from) done.querySelector('h3').focus({ preventScroll: true });
-  }
-  document.querySelectorAll('.why').forEach(p => { p.hidden = true; });
+    return false;
+  });
+  document.documentElement.classList.toggle('all-sent', !forms.length);
 }
