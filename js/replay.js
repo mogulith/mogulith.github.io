@@ -1,6 +1,6 @@
 // Plays the visitor's own visit back to them at the end of the page, with what I'd have noticed and one guess about why.
 // Everything here stays in this tab's memory. Nothing is saved or sent, unless the visitor keeps the picture themselves.
-import { cursor, calm, clock, slider } from './cursor.js?v=11';
+import { cursor, calm, clock, slider } from './cursor.js?v=12';
 
 export function mountReplay(root) {
   const main = document.querySelector('main'), parts = [...document.querySelectorAll('[data-part]')].filter(p => !p.contains(root)), frameWide = () => document.documentElement.clientWidth;
@@ -79,8 +79,10 @@ export function mountReplay(root) {
   }
 
   // A copy of the page, laid out at the width it was visited at and shrunk to fit. `put` moves it to one moment of the visit.
+  const box = document.querySelector('.hero .ask').cloneNode(true);
   function copyInto(page, cur, scale, edge, across) {
     const copy = main.cloneNode(true), me = cursor(cur), top = document.querySelector('.hd').offsetHeight;
+    copy.querySelector('.hero .done')?.replaceWith(box.cloneNode(true));   // the box as they first saw it, before any thank-you
     copy.querySelectorAll('#send,.cur,.sr,.yours').forEach(e => e.remove());
     copy.removeAttribute('id'); copy.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
     copy.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });

@@ -2,7 +2,7 @@
    Orange belongs to the visitor's cursor, what it says, and the main button. Nothing else. */
 @font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{color-scheme:light;--hot:#ff4a1c;--ink:#121110;--soft:#625e5b;--faint:#8d8884;--wash:#f4f3f2;--line:#e2dfdd;--good:#0f7a55;
- --gut:clamp(20px,4vw,48px);--wide:1280px;--pad:clamp(72px,7.4vw,112px);--ease:cubic-bezier(.2,.75,.2,1)}
+ --gut:clamp(20px,4vw,48px);--wide:1280px;--pad:clamp(72px,7.4vw,112px);--under:20px;--block:clamp(32px,3.2vw,48px);--ease:cubic-bezier(.2,.75,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -10,7 +10,8 @@ body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 Archivo,"Helve
 h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
 h1,h2,h3{text-wrap:balance;font-weight:640;letter-spacing:-.035em;line-height:1.04}p,li,figcaption{text-wrap:pretty}
 h1{font-size:clamp(39px,4.5vw,66px)}
-h2{font-size:clamp(33px,3.35vw,50px)}
+/* Three sizes: the first screen, then the result and the last ask, then every other heading. */
+h2{font-size:clamp(31px,2.9vw,46px)}.fi h2,.end h2{font-size:clamp(33px,3.35vw,56px)}
 h3{font-size:20px;letter-spacing:-.02em;line-height:1.2}
 .lead{font-size:clamp(18px,1.35vw,20px);line-height:1.5;color:var(--soft)}
 a{color:inherit}button,input,textarea{font:inherit;color:inherit}
@@ -41,7 +42,7 @@ a{color:inherit}button,input,textarea{font:inherit;color:inherit}
 /* ---------- First screen ---------- */
 .hero{padding-block:clamp(20px,3vw,48px) var(--pad)}
 .hero h1 span,.job h2 span,.end h2 span{color:var(--faint);display:block}.hero h1 span{margin-top:.12em}
-.hero .lead{margin-top:22px}
+.hero .lead{margin-top:var(--under)}
 .hero .two{grid-template:"words film" auto "ask film" 1fr/minmax(0,1fr) minmax(0,1fr);row-gap:0}.hero-words{grid-area:words}.hero-ask{grid-area:ask}.sample{grid-area:film}
 .why{display:flex;align-items:center;gap:14px;margin-top:20px;font-size:15px;line-height:1.45;color:var(--soft);}.why img{flex:none;width:52px;height:52px;border-radius:50%}
 
@@ -69,8 +70,8 @@ a{color:inherit}button,input,textarea{font:inherit;color:inherit}
 .sample .film{aspect-ratio:4/3}.film video{display:block;width:100%;height:100%;object-fit:cover}
 .reel{position:absolute;left:0;top:0;width:1512px;height:771px;transform-origin:0 0;overflow:hidden;background:#f9f9f9}
 .reel img{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}.reel img.on{visibility:visible}
-.mark-note{position:absolute;left:14px;top:14px;z-index:4;background:var(--ink);color:#fff;font-size:15px;font-weight:620;line-height:1.2;padding:9px 13px;border-radius:9px;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .35s var(--ease)}.mark-note.on{opacity:1;transform:none}
-.film-bar{display:flex;align-items:center;gap:14px;margin-top:18px;font-size:15px;font-variant-numeric:tabular-nums}
+.mark-note{position:absolute;left:16px;top:16px;z-index:4;background:var(--ink);color:#fff;font-size:15px;font-weight:620;line-height:1.2;padding:9px 13px;border-radius:9px;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .35s var(--ease)}.mark-note.on{opacity:1;transform:none}
+.film-bar{display:flex;align-items:center;gap:14px;margin-top:16px;font-size:15px;font-variant-numeric:tabular-nums}
 .play{flex:none;min-width:104px;padding:0 15px;height:38px;border:1.5px solid var(--ink);border-radius:9px;background:none;font-weight:620;font-size:15px;cursor:pointer;transition:background .2s,color .2s}.play:hover{background:var(--ink);color:#fff}
 .track{position:relative;flex:1;height:26px;cursor:pointer;touch-action:none}.track::before,.track i{content:"";position:absolute;left:0;top:11px;height:4px;border-radius:2px;background:#dcd8d5}.track::before{width:100%}.track i{background:var(--ink)}
 .track b{position:absolute;top:6px;width:4px;height:14px;border-radius:2px;background:var(--hot)}
@@ -83,7 +84,7 @@ a{color:inherit}button,input,textarea{font:inherit;color:inherit}
 /* ---------- Fi Money ---------- */
 #fi,#pranav,#questions{scroll-margin-top:40px}#fi{scroll-margin-top:24px}#link1{scroll-margin-top:120px}
 .fi{padding-bottom:var(--pad)}
-.fi h2+p{margin-top:20px}
+.fi h2+p{margin-top:var(--under)}
 .how{margin-top:24px}.how li{padding:11px 0;border-top:1px solid var(--line);color:var(--soft)}.how b{color:var(--ink);font-weight:640}
 .fine{margin-top:14px;font-size:15px;line-height:1.5;color:var(--soft)}
 .stage{position:relative;background:var(--wash);border-radius:18px;padding:22px}
@@ -94,7 +95,7 @@ a{color:inherit}button,input,textarea{font:inherit;color:inherit}
 .stage-mid{position:relative;min-height:360px;display:grid;place-items:center}
 .card{grid-area:1/1;width:min(340px,86%);background:#fff;border-radius:22px;padding:18px 22px 22px;box-shadow:0 1px 2px #0000000f,0 18px 44px -18px #00000030;transition:opacity .35s,transform .55s var(--ease)}
 .card-bar{display:flex;align-items:center;gap:12px;font-size:15px;margin-bottom:16px}.card-bar b{font-weight:640}
-.card .x{border:0;padding:0;display:grid;place-items:center;width:28px;height:28px;margin-left:-4px;border-radius:50%;background:var(--wash);font-style:normal;font-size:19px;line-height:1;color:var(--soft);transition:background .2s,color .2s}
+.card .x{border:0;padding:0;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--wash);font-style:normal;font-size:19px;line-height:1;color:var(--soft);transition:background .2s,color .2s}
 button.x{position:relative;cursor:pointer}button.x::after{content:"";position:absolute;inset:-9px}button.x:hover{background:var(--ink);color:#fff}
 .card .q{text-wrap:balance;font-size:15px;color:var(--soft);margin-bottom:8px}
 .amount{display:flex;align-items:center;gap:6px;height:56px;border-bottom:2px solid var(--ink);font-size:32px;margin-bottom:20px}.amount b{font-weight:500}
@@ -116,7 +117,7 @@ button.x{position:relative;cursor:pointer}button.x::after{content:"";position:ab
 /* ---------- Which fix? ---------- */
 .dark{background:var(--ink);color:#fff}.dark .lead{color:#bdb8b4}.dark .lead b{color:#fff;font-weight:640}
 .ask-claude{padding-block:var(--pad)}
-.ask-claude .lead{margin-top:20px;max-width:32em}
+.ask-claude .lead{margin-top:var(--under);max-width:32em}
 .list ol{border-top:1px solid #35312f;counter-reset:n}
 .list li{counter-increment:n;display:flex;align-items:baseline;gap:14px;padding:9px 0;border-bottom:1px solid #35312f;font-size:17px;line-height:1.35;color:#a9a39f;transition:color .5s}
 .list li::before{content:counter(n);flex:none;width:22px;font-size:15px;font-variant-numeric:tabular-nums;color:#8f8984}
@@ -131,7 +132,7 @@ button.x{position:relative;cursor:pointer}button.x::after{content:"";position:ab
 .deal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(24px,2.8vw,44px)}
 .job-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(36px,4.6vw,72px);align-items:start}
 /* People come in from the left and meet the screen in the middle. data-now is the step on show; 0 is before anybody has arrived. */
-.panel{--c:264px;--n:40px;display:grid;grid-template-columns:minmax(0,1fr) 224px;gap:clamp(28px,4vw,64px);margin-top:clamp(32px,3.4vw,52px);padding:clamp(24px,3vw,44px);border-radius:18px;background:var(--wash)}
+.panel{--c:264px;--n:40px;display:grid;grid-template-columns:minmax(0,1fr) 224px;gap:clamp(28px,4vw,64px);margin-top:var(--block);padding:clamp(24px,3vw,44px);border-radius:18px;background:var(--wash)}
 .lanes{position:relative;display:grid;min-height:368px}
 .lane-name{position:absolute;left:0;top:0;display:grid;font-size:15px;line-height:1.2;color:var(--soft)}.lane-name span{grid-area:1/1;transition:opacity .4s}
 .rows{position:absolute;inset:34px 0 0;display:grid}
@@ -154,21 +155,21 @@ button.x{position:relative;cursor:pointer}button.x::after{content:"";position:ab
 .panel[data-now="3"] .lane-name span:first-child,.panel:not([data-now="3"]) .lane-name span:last-child{opacity:0}
 .panel[data-now="0"] .counts p:first-child,.panel:not([data-now="3"]) .counts p:nth-child(2){opacity:0}
 .panel.snap *{transition:none!important}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,2.8vw,44px);margin-top:clamp(24px,2.6vw,36px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,2.8vw,44px);margin-top:var(--block)}
 .three li{position:relative;padding-top:20px;border-top:3px solid var(--line)}.three li::before{content:"";position:absolute;left:0;top:-3px;height:3px;width:0;background:var(--ink)}.three li.on::before,.three li.was-on::before{width:100%}.three li.on::before{transition:width var(--for,.4s) linear}
 .three button{border:0;padding:0;background:none;font:inherit;letter-spacing:inherit;cursor:pointer}.three button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .three p{margin-top:10px;color:var(--soft)}.three p a{white-space:nowrap}.three p b{color:var(--ink);font-weight:640}.three .stop{color:var(--ink);font-weight:620}
-.deal{margin-top:clamp(32px,3.2vw,48px);padding-top:26px;border-top:1px solid var(--line)}.deal p{color:var(--soft)}.deal b{display:block;margin-bottom:8px;font-size:20px;line-height:1.2;letter-spacing:-.02em;font-weight:640;color:var(--ink)}.deal a{color:var(--ink)}
+.deal{margin-top:var(--block);padding-top:26px;border-top:1px solid var(--line)}.deal p{color:var(--soft)}.deal b{display:block;margin-bottom:8px;font-size:20px;line-height:1.2;letter-spacing:-.02em;font-weight:640;color:var(--ink)}.deal a{color:var(--ink)}
 
 /* ---------- Who ---------- */
 .who{padding-bottom:var(--pad)}
 .photo{position:relative}.photo img{display:block;width:100%;height:auto;border-radius:18px}
 .photo a{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:9px;padding:10px 15px;font-size:15px;font-weight:620;text-decoration:none;transition:background .2s,color .2s}.photo a:hover{background:var(--ink);color:#fff}
-.who h2+p{margin-top:20px}.who p+p{margin-top:16px}
+.who h2+p,.who .lead+p{margin-top:var(--under)}.who p+p{margin-top:16px}
 
 /* ---------- Questions ---------- */
 .qs{padding-bottom:var(--pad)}
-.fit .lead{margin-top:20px;max-width:30em}
+.fit .lead{margin-top:var(--under);max-width:30em}
 .qs details{border-top:1px solid var(--line)}.qs details:last-child{border-bottom:1px solid var(--line)}
 .qs summary{display:flex;justify-content:space-between;gap:20px;padding:20px 0;text-wrap:balance;font-size:20px;font-weight:620;letter-spacing:-.015em;line-height:1.3;cursor:pointer;list-style:none}
 .qs summary::-webkit-details-marker{display:none}
@@ -179,14 +180,14 @@ button.x{position:relative;cursor:pointer}button.x::after{content:"";position:ab
 /* ---------- The end ---------- */
 .end{background:var(--wash);padding-block:var(--pad)}
 /* The two sentences keep their own lines at every width. */
-.end h2{white-space:pre-line}.end h2+p{margin-top:16px}
+.end h2{white-space:pre-line}.end h2+p{margin-top:var(--under)}
 /* Room for my guess from the start, so the box doesn't move when it arrives. */
 .end .two:not(:has(.replay[hidden])) .lead{min-height:3em}
 .replay .film{background:#fff}.replay .film.tall{width:min(240px,100%);margin-inline:auto}
 .rp-wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft)}.ready .rp-wait,.replay:not(.ready) .film>.cur{display:none}
 .rp-page{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
 .replay .track::before{background:#d2cecb}
-.rp-safe{margin-top:12px;font-size:15px;line-height:1.5;color:var(--soft)}.rp-safe .text-btn{font-size:15px;color:var(--ink);font-weight:620;padding:0}
+.rp-safe{margin-top:14px;font-size:15px;line-height:1.45;color:var(--soft)}.rp-safe .text-btn{font-size:15px;color:var(--ink);font-weight:620;padding:0}
 .replay:not(.ready) .rp-save{display:none}
 [hidden]{display:none!important}
 
@@ -194,12 +195,12 @@ button.x{position:relative;cursor:pointer}button.x::after{content:"";position:ab
 
 @media(max-width:1000px){.two,.job-top,.deal{grid-template-columns:1fr}.hd nav{display:none}.hd .btn{margin-left:auto}.end .two:not(:has(.replay[hidden])) .lead{min-height:0}:is(.lead,.why,.fine,.three p,.deal p,.who p,.sample figcaption){max-width:40em}
  /* One column: the picture goes right under the heading it belongs to. */
- .fi .two{display:flex;flex-direction:column;gap:0;align-items:stretch}.fi-words{display:contents}.fi h2,.fi .lead{order:-2}.stage{margin-block:28px 4px;order:-1}
+ .fi .two{display:flex;flex-direction:column;gap:0;align-items:stretch}.fi-words{display:contents}.fi h2,.fi .lead{order:-2}.stage{margin-block:var(--block) 8px;order:-1}
  /* The end reads: your visit, the replay, my guess, then the box. */
- .end .two{display:flex;flex-direction:column;align-items:stretch;gap:0}.end-words{display:contents}.end h2{order:-2}.end .replay{order:-1;margin:28px 0 12px}.replay .film.tall{width:min(300px,100%);margin-inline:0}
- .hero .two{display:block}.job-top h2 span{margin-bottom:.12em}.ask-claude .two{display:block}.list{margin-top:30px}.asked{margin-top:18px}
- .sample{margin-top:32px}
- .three{grid-template-columns:1fr;gap:26px}
+ .end .two{display:flex;flex-direction:column;align-items:stretch;gap:0}.end-words{display:contents}.end h2{order:-2}.end .replay{order:-1;margin:var(--block) 0 12px}.replay .film.tall{width:min(300px,100%);margin-inline:0}
+ .hero .two{display:block}.job-top h2 span{margin-bottom:.12em}.ask-claude .two{display:block}.list{margin-top:var(--block)}.asked{margin-top:20px}.who .two,.qs .two{row-gap:var(--block)}
+ .sample{margin-top:var(--block)}
+ .three{grid-template-columns:1fr;gap:var(--block)}
  .panel{--c:min(264px,44%);grid-template-columns:1fr}.counts{display:grid;grid-template-columns:auto auto 1fr;gap:28px}.counts :is(small,button){grid-area:1/3;justify-self:end}.counts small{align-self:start}.counts button{align-self:end}}
 @media(max-width:600px){
  .sample .film{aspect-ratio:5/4}.replay .film.tall{width:min(240px,100%);margin-inline:auto}
@@ -221,16 +222,16 @@ html:not(.js) .reel{width:100%;height:100%}html:not(.js) .reel img{object-fit:co
 @media(min-width:1200px){.hero h1{font-size:clamp(48px,4vw,60px);white-space:nowrap;text-wrap:initial}
  .hd .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4.6vw,72px);position:relative}.hd .hd-name{justify-self:start}.hd nav{margin:0}.hd .btn{position:absolute;right:0}}
 /* Nothing to replay: words on the left, the box on the right, on the page's own two columns. */
-@media(min-width:1001px){.end .two:has(.replay[hidden]){display:block}.end .two:has(.replay[hidden]) .end-words{display:grid;grid-template:"h ask" auto "lead ask" 1fr/minmax(0,1fr) minmax(0,1fr);column-gap:clamp(36px,4.6vw,72px)}
- .end .two:has(.replay[hidden]) h2{grid-area:h}.end .two:has(.replay[hidden]) .lead{grid-area:lead}.end .two:has(.replay[hidden]) :is(.ask,.done){grid-area:ask;margin-top:0}.end .two:has(.replay[hidden]) .why{grid-column:2}}
+@media(min-width:1001px){.end .two:has(.replay[hidden]){display:block}.end .two:has(.replay[hidden]) .end-words{display:grid;grid-template:"h ask" auto "lead ask" auto "lead why" auto "lead ." 1fr/minmax(0,1fr) minmax(0,1fr);column-gap:clamp(36px,4.6vw,72px)}
+ .end .two:has(.replay[hidden]) h2{grid-area:h}.end .two:has(.replay[hidden]) .lead{grid-area:lead}.end .two:has(.replay[hidden]) :is(.ask,.done){grid-area:ask;margin-top:0}.end .two:has(.replay[hidden]) .why{grid-area:why}.end .two:has(.replay[hidden]) .ask:not(:has(.got)) label{text-box:trim-start cap alphabetic}}
 @media(min-width:1001px){.hero{display:grid;align-items:center;min-height:min(calc(100svh - 73px),1007px)}}
 @media(min-width:1800px){:root{--wide:1440px}.hero h1{font-size:68px}}
 /* Tops: the capitals, not the line box, sit level with the picture or rule beside them. */
 @media(min-width:1001px){.hero h1,.two h2{text-box:trim-start cap alphabetic}
- /* Fi: the grey panel ends where the words end. */
+ /* Fi: the grey panel and the words end level; any spare height is shared between the four steps. */
  .fi .stage{display:flex;flex-direction:column}.fi .stage-mid{flex:1 0 360px}
  /* Fi: the result is one wide statement, and the picture and the story start level under it. */
- .fi .two{grid-template-rows:auto auto auto 1fr;row-gap:0}.fi-words{display:contents}.fi h2{grid-column:1/-1;margin-bottom:clamp(28px,2.6vw,44px)}.fi h2 br{display:inline}
+ .fi .two{grid-template-rows:auto auto 1fr auto;row-gap:0}.fi .how{align-self:stretch;display:flex;flex-direction:column}.fi .how li{flex:1 0 auto}.fi-words{display:contents}.fi h2{grid-column:1/-1;margin-bottom:var(--block)}.fi h2 br{display:inline}
  .fi .stage{grid-area:2/1/5/2;align-self:stretch}.fi-words>:not(h2){grid-column:2}.fi h2+p{margin-top:0;text-box:trim-start cap alphabetic}
  .fi .card{width:min(384px,86%)}
  .job-top h2,.job-top .lead{text-box:trim-start cap alphabetic}
@@ -255,12 +256,25 @@ html:not(.js) .reel{width:100%;height:100%}html:not(.js) .reel img{object-fit:co
 @media(min-width:1001px){.deal{--g2:clamp(36px,4.6vw,72px);display:block;padding-top:0;border-top:0}
  .deal p{position:relative;margin-left:calc(50% + var(--g2)/2);padding-block:16px}
  .deal p::before{content:"";position:absolute;top:0;right:0;left:calc(-100% - var(--g2));border-top:1px solid var(--line)}
- .deal b{position:absolute;top:16px;left:calc(-100% - var(--g2));width:100%;margin:0;line-height:26px}}
+ .deal b{position:absolute;top:14px;left:calc(-100% - var(--g2));width:100%;margin:0;line-height:26px}}
 /* A short window still holds the Fi heading, the form and the count together. */
-@media(min-width:1001px) and (max-height:820px){#fi{scroll-margin-top:12px}.fi h2{margin-bottom:24px}.how{margin-top:16px}.how li{padding:8px 0}.fi .stage{padding-block:16px}.fi .stage-mid{flex-basis:350px;min-height:350px}}
+@media(min-width:1001px) and (max-height:820px){#fi{scroll-margin-top:clamp(8px,100svh - 712px,28px)}.fi h2{margin-bottom:clamp(28px,2.4vw,36px)}.how{margin-top:16px}.how li{padding:8px 0}.fi .stage{padding-block:18px 22px}.fi .stage-mid{flex-basis:350px;min-height:350px}}
 /* Tablets: the replay stands beside the words, as it does on a laptop, and its bar is as wide as its film. */
 @media(min-width:601px) and (max-width:1000px){.replay:has(.film.tall){width:min(300px,100%)}
  .panel{position:relative}.counts small{grid-area:auto;position:absolute;top:clamp(24px,3vw,44px);right:clamp(24px,3vw,44px);line-height:1.2}}
 @media(min-width:700px) and (max-width:1000px){.end .two:has(.film.tall):not(:has(.replay[hidden])){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto auto auto 1fr;column-gap:36px;align-items:start}
  .end .two:has(.film.tall):not(:has(.replay[hidden]))>.replay{grid-area:1/1/5/2;width:100%;margin:0}.end .two:has(.film.tall):not(:has(.replay[hidden])) .end-words>*{grid-column:2}
  .end .two:has(.film.tall):not(:has(.replay[hidden])) .lead{min-height:4.5em}.replay .film.tall{width:100%}}
+
+/* ---------- Edges that used to miss by a few pixels ---------- */
+@media(min-width:1001px){
+ /* First screen: the words under the box and the words under the film end level. */
+ .sample .film{aspect-ratio:1.355}.hero-ask{align-self:end}
+ /* The last term carries no spare space, so the next section starts at the usual distance. */
+ .deal .starts{padding-bottom:0}
+ /* The questions are a long column: their heading stays beside them. */
+ .fit{position:sticky;top:112px}}
+@media(min-width:1001px) and (max-width:1199px){.sample .film{aspect-ratio:1.2}}
+@media(min-width:1800px){.hero .lead{margin-top:28px}}
+/* The name shares a baseline with the links beside it. */
+.hd-name{position:relative;top:-2px}

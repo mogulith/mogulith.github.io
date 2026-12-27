@@ -1,7 +1,7 @@
 /* The example of the one page a founder gets. Everything else comes from site.css. */
 .ex{padding-block:clamp(28px,4vw,56px) var(--pad)}
 .hd .btn{margin-left:auto}
-.ex h1+.ex-note{margin-top:22px}.ex-note{max-width:46em;color:var(--soft)}.ex-note b{color:var(--ink);font-weight:640}
+.ex h1+.ex-note{margin-top:20px}.ex-note{max-width:46em;color:var(--soft)}.ex-note b{color:var(--ink);font-weight:640}
 .ex h1{max-width:17em;font-size:clamp(39px,4vw,60px);margin-top:clamp(24px,3vw,40px)}
 .ex h2{font-size:clamp(27px,2.3vw,34px)}
 .swap{margin-top:clamp(28px,3vw,40px)}
@@ -12,10 +12,10 @@
 .swap figcaption{margin-top:12px;font-size:15px;color:var(--soft)}
 html:not(.js) .swap .seg{display:none}html:not(.js) .swap-pics{aspect-ratio:auto}html:not(.js) .swap-pics img{position:static;height:auto;display:block;opacity:1!important}
 .swap+h2{margin-top:clamp(56px,6vw,88px)}
-.stuck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,2.8vw,44px);margin-top:28px}
+.stuck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,2.8vw,44px);margin-top:20px}
 .stuck img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px #00000014}
 .stuck h3{margin-top:18px}.stuck p{margin-top:8px;color:var(--soft)}
-.ex-end{margin-top:clamp(56px,6vw,88px)}.ex-end p{color:var(--soft)}.ex-end p b{color:var(--ink);font-weight:640}.ex-end h2+p{margin-top:20px}.ex-end p+p{margin-top:14px}
+.ex-end{margin-top:clamp(56px,6vw,88px)}.ex-end p{color:var(--soft)}.ex-end p b{color:var(--ink);font-weight:640}.ex-end h2+p{margin-top:20px}.ex-end p+p{margin-top:16px}
 .order{margin-top:20px;counter-reset:n}.order li{counter-increment:n;position:relative;padding:14px 0 14px 34px;border-top:1px solid var(--line);color:var(--soft)}.order li::before{content:counter(n);position:absolute;left:0;color:var(--ink);font-weight:640}.order b{color:var(--ink);font-weight:640}
 .order+.fine{margin-top:0;padding-top:14px;border-top:1px solid var(--line)}
 .ex-ask{margin-top:clamp(56px,6vw,88px);padding:clamp(28px,4vw,56px);border-radius:18px;background:var(--wash)}.ex-ask .lead{margin-top:12px}.ex-ask .btn{margin-top:24px}
@@ -24,5 +24,5 @@ html:not(.js) .swap .seg{display:none}html:not(.js) .swap-pics{aspect-ratio:auto
 @media(max-width:600px){.swap-pics{aspect-ratio:4/3}.swap-pics img{object-position:0 100%}.swap-tag span:first-child{display:none}}
 @media(min-width:1001px){.ex-ask{display:grid;grid-template-columns:1fr auto;align-items:center}.ex-ask .btn{grid-area:1/2/3;margin:0}}
 /* The label stays on the picture, so a screenshot of it can't pass for the real thing. */
-.swap{position:relative}.swap-tag{position:absolute;margin:0;left:0;right:0;pointer-events:none;display:grid;justify-items:start;padding:0 14px;transform:translateY(calc(-100% - 14px))}
+.swap{position:relative}.swap-tag{position:absolute;margin:0;left:0;right:0;pointer-events:none;display:grid;justify-items:end;padding:0 16px;transform:translateY(calc(-100% - 16px))}
 .swap-tag span{grid-area:1/1;background:var(--ink);color:#fff;font-size:15px;font-weight:620;line-height:1.2;padding:9px 13px;border-radius:9px;transition:opacity .3s}.swap[data-now=now] .swap-tag span:last-child,.swap[data-now=next] .swap-tag span:first-child{opacity:0}html:not(.js) .swap-tag{display:none}

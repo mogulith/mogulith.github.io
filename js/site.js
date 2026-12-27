@@ -1,9 +1,9 @@
 // Puts the page's parts together. The words all work without any of this.
-import { mountForms } from './form.js?v=11';
-import { mountSample } from './sample.js?v=11';
-import { mountStage } from './stage.js?v=11';
-import { mountReplay } from './replay.js?v=11';
-import { calm, onceSeen } from './cursor.js?v=11';
+import { mountForms } from './form.js?v=12';
+import { mountSample } from './sample.js?v=12';
+import { mountStage } from './stage.js?v=12';
+import { mountReplay } from './replay.js?v=12';
+import { calm, onceSeen } from './cursor.js?v=12';
 
 mountForms();
 mountStage(document.getElementById('stage'));
