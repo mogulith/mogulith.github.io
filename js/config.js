@@ -1,4 +1,4 @@
-// Where the enquiries go, and the calendar if there is one.
+// Where the enquiries go, and the recording on the first screen.
 window.MOGULITH = {
   // The Google Form that collects enquiries. The numbers are its field ids. Empty action = preview, nothing is sent.
   form: {
@@ -7,6 +7,6 @@ window.MOGULITH = {
     email: "entry.419118337",
     answers: "entry.1611826002"
   },
-  // A public booking page that allows embedding, such as a Cal.com link. Empty = no calendar step.
-  calendarUrl: ""
+  // A real recording to show on the first screen, such as "img/sample.mp4". Empty = the animated sample.
+  sampleVideo: ""
 };

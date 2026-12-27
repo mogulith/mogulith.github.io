@@ -2,169 +2,175 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Mogulith: people sign up, look around and leave. We fix that.</title>
-<meta name="description" content="We find out why people try your AI product and leave, and we ship the fix. Send us your link and we’ll record our first five minutes in it, free.">
+<title>Mogulith: people sign up, look around and leave. See why.</title>
+<meta name="description" content="Send me your product’s link. I’ll sign up like a new customer, record my screen, say what I’m thinking and send you the video. Free, from Pranav Miglani at Mogulith.">
 <link rel="canonical" href="https://mogulith.github.io/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Mogulith"><meta property="og:url" content="https://mogulith.github.io/">
-<meta property="og:title" content="People sign up, look around and leave."><meta property="og:description" content="We find out why people try your AI product and leave, and we ship the fix. Send us your link and we’ll record our first five minutes in it, free.">
-<meta property="og:image" content="https://mogulith.github.io/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A crowd of tiny people wandering away from a giant black stone M">
+<meta property="og:title" content="People sign up, look around and leave."><meta property="og:description" content="Send me your product’s link. I’ll sign up like a new customer, record my screen, say what I’m thinking and send you the video. It’s free.">
+<meta property="og:image" content="https://mogulith.github.io/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A web page with an orange cursor on it, thinking out loud">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ff4a1c">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/crowd.css">
-<link rel="stylesheet" href="css/teardown.css">
-<link rel="stylesheet" href="css/start.css">
-<link rel="stylesheet" href="css/page.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="mark" viewBox="0 0 65.5 100"><path d="M0 0H19.6L32.7 40 45.8 0H65.5V100H48.8V34H42.9V100H22.6V34H16.7V100H0Z"/></symbol>
- <symbol id="man" viewBox="0 0 20 48"><circle cx="10" cy="5" r="4.6"/><path d="M4 12h12l1.4 17h-3L13.600 48H10.700L10 33 9.300 48H6.400L5.600 29h-3z"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 2.200 21.200 10.100c1 .4.9 1.800-.1 2.100l-7.400 2.100-3 7.200c-.4 1-1.800.9-2.100-.1L2 3.500C1.700 2.600 2.200 1.900 3 2.200Z"/></symbol>
 </svg>
+<a class="skip" href="#top">Skip to the page</a>
 
-<header class="hd"><div class="hd-in">
+<header class="hd"><div class="in">
  <a class="hd-name" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Mogulith</a>
- <nav aria-label="Main"><a href="#teardown">See one</a><a href="#work">How it works</a><a href="#questions">Questions</a></nav>
- <a class="btn hd-btn" href="#start" data-open-start>Get my free recording</a>
+ <nav aria-label="Main"><a href="#fi">Past work</a><a href="#job">The whole job</a><a href="#pranav">Who I am</a><a href="#questions">Questions</a></nav>
+ <a class="btn small" href="#send" id="hd-btn">Get a free video</a>
 </div></header>
 
 <main id="top">
-<section class="hero hot">
- <div class="cr-scene" id="crowd" aria-hidden="true"></div>
- <div class="hero-in">
-  <h1>People sign up, look around and leave.</h1>
-  <p class="lead">We find out why, and we ship the fix. It starts with the first five minutes of your AI product.</p>
-  <form class="st-entry" data-start novalidate action="https://docs.google.com/forms/d/e/1FAIpQLSdCQRAIhflUrlQA6t9mBeJho37lJZa95d5juTamkIJP67q85A/viewform"><label for="p1">Send us your link and we’ll record our first time using it.</label><div class="st-row"><input id="p1" name="product" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="yourproduct.com"><button class="btn">Get my free recording</button></div><p class="st-err" role="alert"></p></form>
+
+<section class="hero" data-part="the first screen"><div class="in two">
+ <div class="hero-words">
+  <h1>People sign up, look around and leave. <span>You built it, so you can’t see why.</span></h1>
+  <p class="lead">I’m Pranav, a product designer, and I’ve never used your product. Send me the link. I’ll sign up like a new customer, record my screen and say what I’m thinking.</p>
+  <form class="ask" data-ask novalidate method="get" action="https://docs.google.com/forms/d/e/1FAIpQLSdCQRAIhflUrlQA6t9mBeJho37lJZa95d5juTamkIJP67q85A/viewform">
+   <label for="link1">Your product’s link</label>
+   <div class="ask-row"><input id="link1" name="link" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="yourproduct.com"><button class="btn">Get my free video</button></div>
+   <p class="ask-err" role="alert"></p>
+  </form>
+  <p class="why"><img src="img/pranav-face.webp" width="160" height="160" alt="Pranav Miglani"><span>It’s free because my studio is new and I’d like you to see my work first. You’ll have it within three working days, and only you and I will see it.</span></p>
  </div>
- <button class="hero-switch" id="switch" aria-pressed="false"><i></i><span>Fix it</span></button>
-</section>
-
-<section class="sec dark" id="teardown" aria-labelledby="teardown-title">
-  <div class="in">
-    <div class="td-top">
-      <h2 id="teardown-title">Watch a new user give up.</h2>
-      <p class="lead">This is someone’s first five minutes with an AI product, sped up. The <b>white words</b> are what they’re thinking. The <b class="td-o">orange</b> is what we’d write on the recording.</p>
-    </div>
-
-    <!-- js/teardown.js builds the player here -->
-    <div data-td></div>
-
-    <!-- Open when there is no JavaScript. The script folds it away. -->
-    <details class="td-read" open>
-      <summary>Read it as text</summary>
-      <p>The product is invented, to show you what you’d get. It chases late invoices for small businesses.</p>
-      <div class="td-words">
-        <div>
-          <h3>As it was</h3>
-          <ol>
-            <li><b>0:00</b><p>An ad says “Stop chasing late invoices.” They think <q>Yes. That’s me, every Friday.</q> We’d write: good ad, one plain promise.</p></li>
-            <li><b>0:12</b><p>The page says “The agentic finance platform for modern teams.” They think <q>Wait, is this the invoice thing?</q> We’d write: the ad said invoices, this page never does.</p></li>
-            <li><b>0:50</b><p>Sign-up wants a company name, a size, a role and a card. They think <q>A card? I haven’t seen anything yet.</q> We’d write: three questions and a card, and nothing has worked yet.</p></li>
-            <li><b>2:10</b><p>An empty box asks “How can I help you today?” They type, delete it, and think <q>Help me how? You tell me.</q> We’d write: a blank box is homework, so show them their late invoices.</p></li>
-            <li><b>3:40</b><p>They close the tab. <q>I’ll just email them myself.</q> We’d write: gone, and you still paid for the click.</p></li>
-          </ol>
-        </div>
-        <div>
-          <h3>The same five minutes, fixed</h3>
-          <ol>
-            <li><b>0:00</b><p>The same ad. We didn’t touch it.</p></li>
-            <li><b>0:12</b><p>The page says “Stop chasing late invoices.” too, and shows a reminder already written. They think <q>Right. This is the thing.</q></p></li>
-            <li><b>0:35</b><p>Sign-up is one button that connects their email. No card. They think <q>One button? Fine.</q></p></li>
-            <li><b>1:05</b><p>The first screen says “You are owed $4,400.” Harbour Café owes $1,240, Finch Studio $860 and Olive Dental $2,300. The reminders are written. They think <q>Oh. That’s my actual money.</q></p></li>
-            <li><b>1:50</b><p>They send the first reminder. At 5:00 all three are sent, and they’re still here.</p></li>
-          </ol>
-        </div>
-      </div>
-    </details>
-
-    <div class="td-ask">
-      <p>Your product has a first five minutes too.</p>
-      <div>
-        <a class="btn alt" href="#start" data-open-start>Record my product for free</a>
-        <p>It’s us, using your product for the first time, with notes like these on it.</p>
-      </div>
-    </div>
+ <figure class="sample" id="sample">
+  <div class="film">
+   <div class="reel" aria-hidden="true"><img class="on" src="img/sample/home.webp" width="1512" height="771" alt=""><img src="img/sample/box.webp" width="1512" height="771" alt=""><img src="img/sample/signup.webp" width="1512" height="771" alt=""><div class="idea"><span></span><i>↑</i></div></div>
+   <div class="cur quiet" aria-hidden="true"><svg><use href="#arrow"/></svg><p></p></div>
+   <p class="mark-note" aria-hidden="true"></p>
+   <img class="bubble" src="img/pranav-face.webp" width="160" height="160" alt="">
   </div>
-</section>
+  <div class="film-bar"><button type="button" class="play" aria-label="Play the sample">Play</button><div class="track"><i></i><b title="Where I’d have left"></b></div><time>0:00</time></div>
+  <figcaption>A silent sample, made on Gamma’s public site on 27 December 2026. Gamma isn’t a client. In yours, you’ll hear me talking.</figcaption>
+  <div class="sr"><p>What the sample shows:</p><ol><li>Gamma’s homepage. “I need slides for a pitch. Someone said try Gamma.”</li><li>“Visual storytelling. Is that slides?”</li><li>Reading on. “Presentations. Good.”</li><li>Further down there’s a box with a request typed in it. “Oh, I just say what I want. I like this.”</li><li>Clicking it. “I can’t type in it. It’s a film of the box.”</li><li>Pressing Start for free opens a sign-up page. “It wants my email, and I haven’t made anything yet.” This is where I’d have left.</li><li>What I’d try first: put the box on the first screen, let people type, then ask them to sign up.</li></ol></div>
+ </figure>
+</div></section>
 
-
-<section class="sec stay"><div class="in">
- <h2>AI is easy to try and easy to leave.</h2>
- <p class="lead soft">Take 100 people who bought a year of an app. Here is how many were still paying when the year was up.</p>
- <div class="stay-two">
-  <figure><div class="stay-grid" data-stay="21"></div><figcaption><b>21</b> stayed with the AI apps</figcaption></figure>
-  <figure><div class="stay-grid" data-stay="31"></div><figcaption><b>31</b> stayed with the other apps</figcaption></figure>
+<section class="fi" id="fi" data-part="the Fi Money work"><div class="in two">
+ <figure class="stage" id="stage">
+  <div class="stage-top">
+   <div class="seg" role="group" aria-label="Choose a version"><button type="button" data-show="before" aria-pressed="true">Before</button><button type="button" data-show="after" aria-pressed="false">After</button></div>
+   <span class="stage-name">Try them both</span>
+  </div>
+  <div class="stage-mid">
+   <form class="card before" novalidate>
+    <div class="card-bar"><i class="x" data-at="close" aria-hidden="true">×</i><b>Set up auto-save</b></div>
+    <label class="q" for="much">How much will you save every month?</label>
+    <div class="amount" data-at="amount"><b>₹</b><input id="much" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="0"></div>
+    <p class="q">On which date?</p>
+    <div class="dates" data-at="date"><button type="button" aria-pressed="false">1st</button><button type="button" aria-pressed="false">15th</button></div>
+    <button class="go" disabled>Confirm</button>
+   </form>
+   <div class="card after">
+    <div class="card-bar"><i class="x" aria-hidden="true">×</i><b>Suggested for you</b></div>
+    <p class="rule">When I order food, put aside <mark>₹50</mark></p>
+    <div class="chips"><button type="button" aria-pressed="false">₹30</button><button type="button" aria-pressed="true">₹50</button><button type="button" aria-pressed="false">₹100</button></div>
+    <button type="button" class="go" data-at="go">Turn it on</button>
+   </div>
+   <div class="cur quiet" id="cur" aria-hidden="true"><svg><use href="#arrow"/></svg><p></p></div>
+  </div>
+  <div class="stage-end">
+   <p class="score" id="score"><b>53</b> of every 100 people finished</p>
+   <div class="ticks" id="ticks" aria-hidden="true"></div>
+  </div>
+ </figure>
+ <div class="fi-words">
+  <h2>At Fi Money, one setup form lost 47 of every 100 people.</h2>
+  <p class="lead">Fi was a banking app in India with 3.5 million users, and I was a product designer there. People wanted to save, and then they met this form.</p>
+  <ol class="how">
+   <li><b>I watched.</b> I interviewed more than 40 people and went through recordings of real sessions.</li>
+   <li><b>I found the step.</b> The form asked for a fixed amount and a date before anyone had saved a rupee. It felt like a promise.</li>
+   <li><b>I changed the question.</b> The app suggested one small rule from what people already spent, and one tap turned it on.</li>
+   <li><b>More people finished.</b> 79 of every 100, across the 210,000 who used the new setup in its first six weeks.</li>
+  </ol>
+  <p class="fine">The screens are redrawn and simplified. I designed the change, and Fi’s product managers and engineers built it with me. <a href="https://pranavmiglani.com/fi" rel="noopener" target="_blank">Read the whole story</a></p>
  </div>
- <p class="lead stay-so">A lot happens in a year, and the first five minutes are only part of it. They’re the part that everyone goes through.</p>
- <p class="stay-src">Rounded from 21.1% and 30.7% in RevenueCat’s 2026 report on subscription apps, <a href="https://techcrunch.com/2026/03/10/ai-powered-apps-struggle-with-long-term-retention-new-report-shows">as covered by TechCrunch</a>.</p>
 </div></section>
 
-<section class="sec wash twenty"><div class="in">
- <h2>Your $20 AI plan has never watched anyone get stuck.</h2>
- <div class="twenty-two">
-  <figure><svg viewBox="0 0 640 260" aria-hidden="true"><use href="#man" width="70" height="168" y="84"/><use class="copy" href="#man" width="70" height="168" x="170" y="84" opacity="0.42"/><use class="copy" href="#man" width="70" height="168" x="266" y="84" opacity="0.3"/><use class="copy" href="#man" width="70" height="168" x="362" y="84" opacity="0.2"/><use class="copy" href="#man" width="70" height="168" x="458" y="84" opacity="0.13"/><use class="copy" href="#man" width="70" height="168" x="554" y="84" opacity="0.07"/><path class="ground" d="M0 253H640"/></svg>
-   <figcaption><h3>AI works from what you tell it.</h3><p>It can build you a decent page tonight, and you should let it. But you already know your product inside out, so it hands your own explanation back to you, nicely written.</p></figcaption></figure>
-  <figure><svg viewBox="0 0 640 260" aria-hidden="true"><path class="lost" pathLength="1" d="M4 236C70 236 96 150 150 150S196 232 142 232 92 120 190 84 330 60 330 130 236 214 292 226 400 170 392 236"/><use class="stranger" href="#man" width="70" height="168" x="378" y="84"/><use href="#mark" width="165" height="252" x="475" y="1"/><path class="ground" d="M0 253H640"/></svg>
-   <figcaption><h3>We work from what people do.</h3><p>We watch people who have never seen your product try to use it. We find the place where they stop, fix that one thing, and put it in your own code so your team can keep changing it.</p></figcaption></figure>
- </div>
-</div></section>
-
-<section class="sec" id="work"><div class="in">
- <h2>One thing, found, fixed and shipped.</h2>
- <ol class="days">
-  <li><svg viewBox="0 0 65.5 100" aria-hidden="true"><path class="now" d="M0 33.700H16.700V100H0Z"/><path class="yet" d="M22.600 33.700H30.600L32.700 40 34.800 33.700H42.900V100H22.600Z"/><path class="yet" d="M48.800 33.700H65.500V100H48.800Z"/><path class="yet" d="M0 0H19.600L30.720 34H0Z"/><path class="yet" d="M45.800 0H65.500V34H34.680Z"/></svg><h3>We agree on one number</h3><p>It could be people who finish their first real task, people who come back, or people who pay. We write it down together before we start.</p></li>
-  <li><svg viewBox="0 0 65.5 100" aria-hidden="true"><path class="had" d="M0 33.700H16.700V100H0Z"/><path class="now" d="M22.600 33.700H30.600L32.700 40 34.800 33.700H42.900V100H22.600Z"/><path class="yet" d="M48.800 33.700H65.500V100H48.800Z"/><path class="yet" d="M0 0H19.600L30.720 34H0Z"/><path class="yet" d="M45.800 0H65.500V34H34.680Z"/></svg><h3>New people try it</h3><p>A handful of people from your market use your product for the first time, on camera, and nobody helps them.</p></li>
-  <li><svg viewBox="0 0 65.5 100" aria-hidden="true"><path class="had" d="M0 33.700H16.700V100H0Z"/><path class="had" d="M22.600 33.700H30.600L32.700 40 34.800 33.700H42.900V100H22.600Z"/><path class="now" d="M48.800 33.700H65.500V100H48.800Z"/><path class="yet" d="M0 0H19.600L30.720 34H0Z"/><path class="yet" d="M45.800 0H65.500V34H34.680Z"/></svg><h3>You see where they stop</h3><p>You get the clips, and our pick of the one thing that’s worth fixing first.</p></li>
-  <li><svg viewBox="0 0 65.5 100" aria-hidden="true"><path class="had" d="M0 33.700H16.700V100H0Z"/><path class="had" d="M22.600 33.700H30.600L32.700 40 34.800 33.700H42.900V100H22.600Z"/><path class="had" d="M48.800 33.700H65.500V100H48.800Z"/><path class="now" d="M0 0H19.600L30.720 34H0Z"/><path class="yet" d="M45.800 0H65.500V34H34.680Z"/></svg><h3>We ship the fix</h3><p>It goes into your own code, along with the page that leads to it, and your team can keep changing it afterwards.</p></li>
-  <li><svg viewBox="0 0 65.5 100" aria-hidden="true"><path class="had" d="M0 33.700H16.700V100H0Z"/><path class="had" d="M22.600 33.700H30.600L32.700 40 34.800 33.700H42.900V100H22.600Z"/><path class="had" d="M48.800 33.700H65.500V100H48.800Z"/><path class="had" d="M0 0H19.600L30.720 34H0Z"/><path class="now" d="M45.800 0H65.500V34H34.680Z"/></svg><h3>We watch again</h3><p>More new people try the fixed version, and we tell you plainly whether it worked.</p></li>
- </ol>
-</div></section>
-
-<section class="hot join"><div class="in">
- <h2>One promise, all the way in.</h2>
- <p class="lead">Your user meets these three in a row. We fix the first session, and we make sure the page in front of it promises the same thing. If you run ads, we can bring those into line too.</p>
- <ol class="join-row">
-  <li><i aria-hidden="true"><svg aria-hidden="true"><use href="#man"/></svg></i><span>The ad</span><q>Stop chasing late invoices.</q><p>makes a promise.</p></li>
-  <li><i aria-hidden="true"><svg aria-hidden="true"><use href="#man"/></svg><svg aria-hidden="true"><use href="#man"/></svg></i><span>The page</span><q>Stop chasing late invoices. We write the reminders, you press send.</q><p>says it again and shows how.</p></li>
-  <li><i aria-hidden="true"><svg aria-hidden="true"><use href="#man"/></svg><svg aria-hidden="true"><use href="#man"/></svg><svg aria-hidden="true"><use href="#man"/></svg><svg aria-hidden="true"><use href="#man"/></svg></i><span>The first session</span><q>You are owed $4,400. The reminders are written.</q><p>keeps it, before asking for anything back.</p></li>
- </ol>
-</div></section>
-
-<section class="sec dark first"><div class="in">
- <h2>We go first.</h2>
- <div class="first-two"><p class="lead">You see our work before you pay for any of it. Mogulith is new, so there’s no wall of client logos here. What you get is a recording of your own product, through the eyes of someone who has never seen it. If it doesn’t teach you anything, you’ve lost five minutes.</p>
- <ol><li><b>You send a link.</b> It takes about a minute.</li><li><b>We send the recording.</b> It’s up to five minutes long, it’s free, and it’s yours to keep whatever you decide.</li><li><b>We talk, if you’d like to.</b> It’s 20 minutes about the one thing we’d fix first, and you hear the price.</li><li><b>You get one page.</b> It has the work, the price and the delivery date on it, so there’s no long proposal to wait for.</li></ol></div>
-</div></section>
-
-<section class="sec fit"><div class="in fit-in">
- <div><h2>Hire us if</h2><ul><li>people can sign up without talking to you</li><li>some of them already pay you</li><li>plenty more sign up, and then go quiet</li><li>you can say yes yourself</li></ul></div>
- <div><h2>Don’t, if</h2><ul><li>nobody can use the product yet</li><li>what you really want is a logo</li><li>you need someone to run your ad account</li><li>you want a guaranteed percentage</li></ul></div>
-</div></section>
-
-<section class="sec wash" id="questions"><div class="in qs">
- <h2>Before you ask</h2>
+<section class="ask-claude dark" data-part="the Claude question"><div class="in two">
  <div>
-  <details open><summary>What does it cost?</summary><p>It’s one fixed price. We tell you what it is on the call and write it down before we start, so nothing gets added to it later.</p></details>
-  <details><summary>What’s the catch with the free recording?</summary><p>It’s how we show you our work, and we hope some of the people who get one will hire us. If you don’t, keep it and fix things yourself. We do need a product we can sign up to on our own, so we can’t record one that’s behind a waitlist.</p></details>
-  <details><summary>How long does it take, and what do you need from me?</summary><p>You get a delivery date in writing before we start. From you, we need one person who can say yes and answer a question every day or so, and access to the code we’re changing.</p></details>
-  <details><summary>Do you use AI yourselves?</summary><p>All the time, and it makes the building much quicker. A person still does the watching, picks what to fix and checks the work before you see it.</p></details>
-  <details><summary>We only have a few users. Is it too early?</summary><p>If nobody pays you yet, the free recording is probably all you need for now. With a small number of sign-ups you can’t trust a percentage, which is why we rely on watching people.</p></details>
-  <details><summary>Will you promise us results?</summary><p>No, and be careful with anyone who does before they’ve seen your product. We promise what gets made and when it arrives. Then new people try it, and we tell you plainly whether it worked, even when it didn’t.</p></details>
-  <details><summary>What happens to my details?</summary><p>Your link, email and answers go into a private Google Form that only we read. We use them to make the recording and write to you about it. Reply to that email if you’d like them deleted.</p></details>
+  <h2>Claude can build the fix in a day. Which fix?</h2>
+  <p class="lead">Ask Claude what’s wrong with your first screen and you’ll get a list like this one. It’s a good list. Any line on it could be the reason people leave, and most of them won’t be.</p>
+  <p class="lead">I find out which one it is by watching people who’ve never seen your product. Then Claude can build it, or I will.</p>
+  <p class="lead"><b>If you already know why they leave, you don’t need me.</b></p>
+ </div>
+ <div class="list" id="list"><ol>
+  <li>Shorten the headline</li><li>Offer Google sign-in</li><li>Add customer logos</li><li>Make the button bigger</li><li>Cut the welcome survey</li><li data-pick>Let people try it with a sample file</li><li>Send a welcome email</li><li>Add a product tour</li><li>Show a progress bar</li><li>Write a better empty screen</li><li>Explain the pricing sooner</li><li>Put a demo video on top</li>
+ </ol><div class="cur quiet" aria-hidden="true"><svg><use href="#arrow"/></svg><p></p></div></div>
+</div></section>
+
+<section class="job" id="job" data-part="the whole job"><div class="in two">
+ <div>
+  <h2>If the video helps, here’s the rest of the job.</h2>
+  <ol class="steps" id="steps">
+   <li class="on"><button type="button"><h3>Watch five people</h3><p>I find five people like your customers and record them using your product for the first time. You approve who they are.</p></button></li>
+   <li><button type="button"><h3>Find the step that loses them</h3><p>You get the clips, and one page on what to fix first. You can stop here and build it yourself.</p></button></li>
+   <li><button type="button"><h3>Fix that step</h3><p>Or I design it, write it and build it in your product. Your team checks it before anybody else sees it.</p></button></li>
+   <li><button type="button"><h3>Watch five more</h3><p>New people try the new version. We also compare one number from your own analytics, before and after.</p></button></li>
+  </ol>
+ </div>
+ <div class="job-side">
+  <figure class="chart" id="chart" data-step="0"><div class="chart-in" role="img" aria-label="Five people try a product. Three of them stop at the same step, uploading a file. With a sample file in its place, four of the next five reach a result."></div><figcaption>An invented example, to show how it works.</figcaption></figure>
+  <p class="deal"><b>The price is fixed.</b> I tell you what it is on a 20-minute call, and it’s in writing before any work starts.</p>
  </div>
 </div></section>
 
-<section class="end hot" id="start"><div class="in">
- <h2>See your first five minutes from the outside.</h2>
- <form class="st-entry" data-start novalidate action="https://docs.google.com/forms/d/e/1FAIpQLSdCQRAIhflUrlQA6t9mBeJho37lJZa95d5juTamkIJP67q85A/viewform"><label for="p2">Send us your link and we’ll record our first time using it.</label><div class="st-row"><input id="p2" name="product" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="yourproduct.com"><button class="btn">Get my free recording</button></div><p class="st-err" role="alert"></p></form>
-</div>
-<footer><div class="end-name" aria-hidden="true">Mogulith</div><div class="in end-foot"><span>Mogulith, said MOH-gul-ith</span><nav aria-label="Elsewhere"><a href="https://www.linkedin.com/company/mogulith">LinkedIn</a><a href="https://www.instagram.com/mogulith/">Instagram</a><a href="https://x.com/mogulith">X</a><a href="https://www.youtube.com/@mogulithstudio">YouTube</a></nav></div></footer>
-</section>
+<section class="who" id="pranav" data-part="the part about me"><div class="in two">
+ <figure class="photo"><img src="img/talk.webp" width="1080" height="830" alt="Pranav Miglani on stage, mid-sentence, giving a TEDx talk" loading="lazy" decoding="async"><a href="https://www.youtube.com/watch?v=zEwum0DUGqY" rel="noopener" target="_blank">Watch my TEDx talk</a></figure>
+ <div>
+  <h2>It’s only me here.</h2>
+  <p class="lead">I’m Pranav Miglani. I’ve designed products for more than five years, across AI, banking and business software. I have a master’s in design from OCAD University.</p>
+  <p>Mogulith is my new studio and I’m the only person in it. I use AI to build faster, and it helped me make this page. The watching, the deciding and the checking are mine, so you’ll always know who to ask.</p>
+ </div>
+</div></section>
+
+<section class="qs" id="questions" data-part="the questions"><div class="in two">
+ <div class="fit">
+  <h2>Before you ask</h2>
+  <p class="lead">This is for you if people can sign up without talking to you, some of them already pay, and too many of them disappear after the first day.</p>
+  <p class="lead">If you haven’t launched yet, it’s too early for me to be much use.</p>
+ </div>
+ <div class="qs-list">
+  <details><summary>What’s the catch with the free video?</summary><p>I’m hoping you’ll like it enough to hire me. If you don’t, keep it and use whatever’s in it. I won’t chase you or put you on a mailing list.</p></details>
+  <details><summary>What does the whole job cost?</summary><p>There are two fixed prices, one for finding the problem and one for finding and fixing it. I’ll tell you both on the call. They don’t grow halfway through.</p></details>
+  <details><summary>Will it bring me more paying customers?</summary><p>I can’t promise that, and I’d be careful with anybody who does. You’ll see where people stop, and you’ll see new people try the fix.</p></details>
+  <details><summary>Why only five people?</summary><p>Five is enough to see where people get stuck. It’s too few to measure a rate, which is why we look at your own numbers as well.</p></details>
+  <details><summary>You’re not our customer. Is the free video still useful?</summary><p>I’ll be as lost as anybody is on day one, and that’s the part you can’t see any more. If your product needs a certain kind of file or account, tell me and I’ll bring one.</p></details>
+  <details><summary>Do you need our code?</summary><p>Only if I’m building the fix, and never for the free video. I work on a separate copy, your team reviews the change, and the old version stays ready to put back.</p></details>
+ </div>
+</div></section>
+
+<section class="end" id="send" data-part="the end"><div class="in two">
+ <div class="replay" id="replay" hidden>
+  <div class="film"><div class="rp-page"></div><div class="cur quiet"><svg><use href="#arrow"/></svg><p></p></div></div>
+  <div class="film-bar"><button type="button" class="play">Play</button><div class="track"><i></i></div><time>0:00</time></div>
+  <p class="rp-end" role="status"></p>
+  <p class="rp-safe">Made in your browser just now. It isn’t saved, and nobody else can see it, me included.</p>
+ </div>
+ <div class="end-words">
+  <h2>Let me visit your product.</h2>
+  <p class="lead">You’ll hear where I slow down, what I get wrong and where I’d have left.</p>
+  <form class="ask" data-ask novalidate method="get" action="https://docs.google.com/forms/d/e/1FAIpQLSdCQRAIhflUrlQA6t9mBeJho37lJZa95d5juTamkIJP67q85A/viewform">
+   <label for="link2">Your product’s link</label>
+   <div class="ask-row"><input id="link2" name="link" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="yourproduct.com"><button class="btn">Get my free video</button></div>
+   <p class="ask-err" role="alert"></p>
+  </form>
+  <p class="why"><span>It’s free, and it’ll reach you within three working days.</span></p>
+ </div>
+</div></section>
 </main>
+
+<footer class="ft"><div class="in"><a class="hd-name" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Mogulith</a><p>A design studio by Pranav Miglani</p></div></footer>
+
 <script src="js/config.js"></script>
 <script type="module" src="js/site.js"></script>
 </body>
