@@ -1,6 +1,6 @@
 // Plays the visitor's own visit back to them at the end of the page, with what I'd have noticed and one guess about why.
 // Everything here stays in this tab's memory. Nothing is saved or sent, unless the visitor keeps the picture themselves.
-import { cursor, calm, clock, slider } from './cursor.js?v=15';
+import { cursor, calm, clock, slider } from './cursor.js?v=16';
 
 export function mountReplay(root) {
   const main = document.querySelector('main'), parts = [...document.querySelectorAll('[data-part]')].filter(p => !p.contains(root)), frameWide = () => document.documentElement.clientWidth;
@@ -167,7 +167,7 @@ export function mountReplay(root) {
     });
     type(33); g.fillStyle = '#121110'; let y = Math.max(floor + 60, H - 250); for (const l of wrap(saw, W - from - 60)) { g.fillText(l, from, y); y += 42; }
     type(28, 400); g.fillStyle = '#625e5b'; for (const l of wrap(why, W - from - 60)) { g.fillText(l, from, y); y += 38; }
-    type(26, 620); g.fillStyle = '#121110'; g.fillText('mogulith.github.io', left, H - 44);
+    type(26, 620); g.fillStyle = '#121110'; g.fillText('mogulith.com', left, H - 44);
     const blob = await new Promise(r => c.toBlob(r, 'image/png')), a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'your-visit-to-mogulith.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }
