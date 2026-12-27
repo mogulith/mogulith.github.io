@@ -1,6 +1,6 @@
 // Plays the visitor's own visit back to them at the end of the page, with what I'd have noticed and one guess about why.
 // Everything here stays in this tab's memory. Nothing is saved or sent, unless the visitor keeps the picture themselves.
-import { cursor, calm, clock, slider } from './cursor.js?v=14';
+import { cursor, calm, clock, slider } from './cursor.js?v=15';
 
 export function mountReplay(root) {
   const main = document.querySelector('main'), parts = [...document.querySelectorAll('[data-part]')].filter(p => !p.contains(root)), frameWide = () => document.documentElement.clientWidth;
@@ -73,7 +73,7 @@ export function mountReplay(root) {
     if (did.form) return ['You went to the box and didn’t send it.', 'My guess is you weren’t sure what you’d be signing up for. It’s one video, and no call.'];
     if (did.opened.length) return ['I noticed the question you opened.', 'My guess is it was on your mind before you got here.'];
     if (t < 35 && stay[longest] < 8) return old && old.t > 3 ? ['This is only the last part of your visit.', 'The recording started again when the page changed size.'] : ['You got to the end quickly.', 'My guess is nothing gave you a reason to stop. That would be my problem to fix.'];
-    return { fi: ['You stayed longest on Fi Money.', 'My guess is you wanted to know how I did it. Ask me when your video arrives.'], job: ['You stayed longest on the paid job.', 'My guess is you were working out what it would cost you.'],
+    return { fi: ['You stayed longest on Fi Money.', 'My guess is you wanted to know how I did it. Ask me when your video arrives.'], job: ['You stayed longest on the paid job.', 'My guess is you were working out if it would be worth it.'],
       pranav: ['You stayed longest on the part about me.', 'My guess is you were deciding if one person is enough.'], questions: ['You stayed longest on the questions.', 'My guess is yours wasn’t there.'] }[id]
       || (longest ? ['You stayed longest on what Claude said.', 'My guess is you’ve already asked it about your own product.'] : ['You stayed longest on the first screen.', seenAll() ? 'My guess is you were imagining this for your product.' : 'My guess is you were deciding if this was worth your time.']);
   }
