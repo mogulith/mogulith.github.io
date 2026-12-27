@@ -37,7 +37,7 @@ export function cursor(el) {
 export function slider(track, name, length, now, go) {
   const put = s => go(Math.max(0, Math.min(length(), s)));
   const at = e => { const r = track.getBoundingClientRect(); put((e.clientX - r.left) / r.width * length()); };
-  track.tabIndex = 0; Object.entries({ role: 'slider', 'aria-label': name, 'aria-valuemin': 0, 'aria-valuemax': Math.round(length()) }).forEach(([k, v]) => track.setAttribute(k, v));
+  track.tabIndex = 0; Object.entries({ role: 'slider', 'aria-label': name, 'aria-valuemin': 0, 'aria-valuenow': 0, 'aria-valuemax': Math.round(length()) }).forEach(([k, v]) => track.setAttribute(k, v));
   track.addEventListener('pointerdown', e => { track.setPointerCapture(e.pointerId); at(e); });
   track.addEventListener('pointermove', e => { if (track.hasPointerCapture(e.pointerId)) at(e); });
   track.addEventListener('keydown', e => { const to = { ArrowLeft: now() - 2, ArrowDown: now() - 2, ArrowRight: now() + 2, ArrowUp: now() + 2, Home: 0, End: length() }[e.key]; if (to !== undefined) { e.preventDefault(); put(to); } });

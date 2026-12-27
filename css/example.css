@@ -1,7 +1,7 @@
 /* The example of the one page a founder gets. Everything else comes from site.css. */
 .ex{padding-block:clamp(28px,4vw,56px) var(--pad)}
 .hd .btn{margin-left:auto}
-.ex-note{max-width:46em;color:var(--soft)}.ex-note b{color:var(--ink);font-weight:640}
+.ex h1+.ex-note{margin-top:22px}.ex-note{max-width:46em;color:var(--soft)}.ex-note b{color:var(--ink);font-weight:640}
 .ex h1{max-width:17em;font-size:clamp(39px,4vw,60px);margin-top:clamp(24px,3vw,40px)}
 .ex h2{font-size:clamp(27px,2.3vw,34px)}
 .swap{margin-top:clamp(28px,3vw,40px)}

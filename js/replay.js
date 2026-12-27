@@ -1,6 +1,6 @@
 // Plays the visitor's own visit back to them at the end of the page, with what I'd have noticed and one guess about why.
 // Everything here stays in this tab's memory. Nothing is saved or sent, unless the visitor keeps the picture themselves.
-import { cursor, calm, clock, slider } from './cursor.js?v=9';
+import { cursor, calm, clock, slider } from './cursor.js?v=10';
 
 export function mountReplay(root) {
   const main = document.querySelector('main'), parts = [...document.querySelectorAll('[data-part]')].filter(p => !p.contains(root)), frameWide = () => document.documentElement.clientWidth;
@@ -33,7 +33,7 @@ export function mountReplay(root) {
   // It takes its place early, so nothing jumps, but it keeps recording until the visitor has rested on it for a moment.
   const view = root.querySelector('.film'), heading = root.parentElement.querySelector('h2'), lead = document.getElementById('end-lead'), firstWords = [heading.textContent, lead.textContent];
   const shape = () => { view.classList.toggle('tall', innerHeight > innerWidth); view.style.height = view.clientWidth * Math.min(1.7, Math.max(.6, innerHeight / frameWide())) + 'px'; };
-  const put = (hidden, h = hidden ? firstWords[0] : 'That was your visit\nto my page.\nNow let me\nvisit your product.') => { root.hidden = hidden; heading.textContent = h; };
+  const put = (hidden, h = hidden ? firstWords[0] : '<span>That was your visit\nto my page.</span>Now let me\nvisit your product.') => { root.hidden = hidden; heading.innerHTML = h; };
   function open() {
     if (!root.hidden || Math.abs(frameWide() - width) > 40 || !notes().length) return;   // came straight here, or turned the phone since: nothing to show
     put(false); shape();
@@ -56,11 +56,11 @@ export function mountReplay(root) {
   function note(i, longest) {
     const id = parts[i].id, s = stay[i];
     if (i === 0 && sent() === 'top') return 'You sent me your link.';
-    if (i === 0 && did.form) return 'You went to the box, then moved on.';
-    if (i === 0 && seenAll()) return 'You watched the whole sample.';
+    if (i === 0 && did.form && !sent()) return 'You went to the box, then moved on.';
+    if (i === 0 && seenAll()) return 'The sample played to the end.';
     if (id === 'fi' && tried()) return 'You tried the form yourself.';
     if (id === 'questions' && did.opened.length) return `You opened “${did.opened[0]}”`;
-    if (longest && t > 2.5 && stay.filter(n => n > .3).length > 1) return s < 1.5 ? 'You slowed down here.' : `You stayed here the longest, ${long(s)}.`;
+    if (longest && t > 2.5 && stay.filter(n => n > .3).length > 1) return s < 1.5 ? 'You spent longest here.' : `You stayed here the longest, ${long(s)}.`;
     if (s < 1.6) return '';
     return i === 0 ? `You gave the first screen ${long(s)}.` : { fi: `You gave Fi Money ${long(s)}.`, job: `You gave the paid job ${long(s)}.`, pranav: `You gave the part about me ${long(s)}.`, questions: `You gave the questions ${long(s)}.` }[id] || `You gave Claude’s list ${long(s)}.`;
   }
@@ -70,8 +70,8 @@ export function mountReplay(root) {
     if (sent()) return ['You’ve already sent me your link. Thank you.', 'The video will come by email within three working days.'];
     if (did.form) return ['You went to the box and didn’t send it.', 'My guess is you weren’t sure what you’d be signing up for. It’s one video, and no call.'];
     if (did.opened.length) return [`You opened “${told}”`, 'My guess is that this question was on your mind when you arrived.'];
-    if (t < 35 && stay[longest] < 8) return ['You got to the end quickly.', 'My guess is nothing gave you a reason to stop. That would be my problem to fix.'];
-    return { fi: ['You stayed longest on Fi Money.', 'My guess is you wanted to know how I did it. Ask me on the call.'], job: ['You stayed longest on the paid job.', 'My guess is you were working out what it would cost you.'],
+    if (t < 35 && stay[longest] < 8) return old && old.t > 3 ? ['This is only the last part of your visit.', 'The recording started again when the page changed size.'] : ['You got to the end quickly.', 'My guess is nothing gave you a reason to stop. That would be my problem to fix.'];
+    return { fi: ['You stayed longest on Fi Money.', 'My guess is you wanted to know how I did it. Ask me when your video arrives.'], job: ['You stayed longest on the paid job.', 'My guess is you were working out what it would cost you.'],
       pranav: ['You stayed longest on the part about me.', 'My guess is you were deciding if one person is enough.'], questions: ['You stayed longest on the questions.', 'My guess is yours wasn’t there.'] }[id]
       || (longest ? ['You stayed longest on what Claude said.', 'My guess is you’ve already asked it about your own product.'] : ['You stayed longest on the first screen.', seenAll() ? 'My guess is you were imagining this for your product.' : 'My guess is you were deciding if this was worth your time.']);
   }

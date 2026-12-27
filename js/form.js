@@ -80,8 +80,8 @@ function takeLink(form) {
   form.innerHTML = `<p class="got"><span>Your link is <b></b></span><button type="button" class="text-btn change">Change the link</button></p>
     <label for="${id}">Where should I send the video?</label>
     <div class="ask-row"><input id="${id}" name="email" type="email" autocomplete="email" placeholder="you@yourcompany.com" aria-describedby="err-${id}"><button class="btn">Send my video here</button></div>
-    <p class="ask-err" id="err-${id}" role="alert"></p><p class="where">Only I see this. No mailing list, and I won’t chase you.</p>
-    <details class="where"><summary>What gets saved?</summary>Your link, your email, your time zone, the page or advert that sent you here, and a random visit number. It’s kept in a private Google Form.</details>`;
+    <p class="ask-err" id="err-${id}" role="alert"></p><p class="where">This comes only to me. No mailing list, and I won’t chase you.</p>
+    <details class="where"><summary>What gets saved?</summary>Your link, your email, any answers you add, your time zone, the page or advert that sent you here, and a random visit number. It’s kept in a private Google Form.</details>`;
   form.querySelector('b').textContent = r.host;
   form.querySelector('.text-btn').onclick = () => { form.typed = form.querySelector('input').value; form.step = ''; form.innerHTML = form.first; const i = form.querySelector('input'); i.value = r.href.replace(/^https:\/\//, ''); i.focus(); };
   const input = form.querySelector('input');
@@ -101,6 +101,7 @@ async function takeEmail(form) {
 }
 function finish(from) {
   document.documentElement.dataset.sent = from.id || 'top'; dispatchEvent(new Event('mogulith-sent'));
+  let mine;
   // The other form becomes a thank-you too, unless there's something different in it.
   forms = forms.filter(form => {
     const typed = form.step === 'email' ? form.link : form.querySelector('input').value.trim(), other = typed && (readLink(typed).href || typed);
@@ -122,8 +123,11 @@ function finish(from) {
     };
     form.replaceWith(done);
     done.parentElement.querySelector('.why')?.setAttribute('hidden', '');
-    if (form === from) { done.scrollIntoView({ block: done.offsetHeight > innerHeight * .8 ? 'start' : 'center' }); done.querySelector('h3').focus({ preventScroll: true }); }
+    if (form === from) mine = done;
     return false;
   });
   document.documentElement.classList.toggle('all-sent', !forms.length);
+  if (!forms.length) document.querySelector('.starts a')?.replaceWith('I have your link');
+  // Last, so nothing above it changes height while the page is moving.
+  mine.scrollIntoView({ block: mine.offsetHeight > innerHeight * .8 ? 'start' : 'center' }); mine.querySelector('h3').focus({ preventScroll: true });
 }
