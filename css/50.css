@@ -36,3 +36,14 @@ html:not(.js) .tabs button{border-color:transparent;background:none;color:var(--
 }
 .nine li{position:relative}.nine .cur{font-style:normal;left:48%;top:30px}.nine .cur p{white-space:nowrap;max-width:none}
 @media(max-width:360px){.cells{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* The brand of December 2026: red block, dark red words, square corners. */
+@font-face{font-family:Schibsted;src:url(/fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--hot:#7a0820;--ink:#7a0820;--soft:#85515c;--faint:#85515c;--wash:#fdf3f4;--line:#e9d9dc}
+body{font-family:Schibsted,Arial,sans-serif}
+.btn,.tabs button,.cells li,.cur p,.give,.nine img,.nine li{border-radius:0}
+.btn,.cur p{background:#7a0820;color:#fff}.btn{font-weight:700}
+.cells li{color:#7a0820}.cells .on{background:#ee1f3a;color:#fff;font-weight:800}
+.hd-name svg{width:92px;height:auto;display:block}
+.ft{background:#7a0820;color:#fff}.ft p,.ft a{color:#fff}.ft .hd-name svg{width:200px}
+.ex-ask{border-radius:0}

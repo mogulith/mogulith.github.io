@@ -1,0 +1,203 @@
+/* Mogulith: colours, type, the block, and how things move. Copy this whole file. */
+@font-face{font-family:"Mogulith Block";src:url("/fonts/MogulithBlock.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url("/fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:400 900;font-display:swap}
+@property --d{syntax:"<length>";inherits:true;initial-value:0px}
+
+:root{
+  --white:#FFFFFF; --red:#EE1F3A; --dark:#7A0820; --pink:#FF9BA3;
+  --line:#E9D9DC;            /* hairlines only */
+  --soft:#85515C;            /* small secondary words on white, 6.1 to 1 */
+  --cut:clamp(12px,1.4vw,20px);      /* the one gap: between pictures, columns of pictures, tiles */
+  --page:clamp(18px,5vw,72px);       /* side margins */
+  --rise:.765;               /* a block always goes right and up by this much */
+  --cut-ease:cubic-bezier(.65,0,.15,1); --push-ease:cubic-bezier(.2,0,0,1);
+}
+body{background:var(--white);color:var(--dark);font:400 18px/1.5 "Schibsted Grotesk",system-ui,sans-serif}
+.short{font:400 clamp(34px,4.6vw,58px)/1.08 "Mogulith Block","Schibsted Grotesk",sans-serif}      /* five words at most */
+.long{font-weight:800;font-size:clamp(28px,4vw,52px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+
+/* THE BLOCK. The front is anything: a picture, a video, a client's screen. The sides are always ours.
+   <figure class="block"><div class="face"><img ...></div></figure> */
+.block,.tile{position:relative;display:block;transition:--d .16s var(--push-ease)}
+.block{--D:clamp(12px,4vw,40px);--d:var(--D);margin:calc(var(--D)*var(--rise)) var(--D) 0 0}
+.block::before,.block::after,.tile::before,.tile::after{content:"";position:absolute;pointer-events:none}
+.block::before,.tile::before{left:0;right:calc(var(--d)*-1);bottom:100%;height:calc(var(--d)*var(--rise));background:var(--pink);
+  clip-path:polygon(var(--d) 0,100% 0,calc(100% - var(--d)) 100%,0 100%)}
+.block::after,.tile::after{left:calc(100% - min(.5px,var(--d)));top:calc(var(--d)*var(--rise)*-1);bottom:0;width:calc(var(--d) + min(.5px,var(--d)));background:var(--dark);
+  clip-path:polygon(0 calc(var(--d)*var(--rise)),100% 0,100% calc(100% - var(--d)*var(--rise)),0 100%)}
+.face{display:block;overflow:hidden;border-radius:0;background:#fff}
+.face>img,.face>video{display:block;width:100%;height:100%;object-fit:cover}
+.face.work{padding:6%;border:1px solid var(--line)}                  /* client screens: whole, on a plain ground */
+.face.work>img,.face.work>video{height:auto;object-fit:contain}
+
+/* A TILE lies flat until you're on it. Then it's the block. Use for lists of work, cards and buttons. */
+.tile{--D:calc(var(--cut)*.6);--d:0px;color:inherit;text-decoration:none}
+.tile>.face{border:1px solid var(--line)}   /* so white screens keep an edge */
+@media(hover:hover){.tile:hover{--d:var(--D)}}
+.tile:focus-visible{--d:var(--D);outline:3px solid var(--dark);outline-offset:12px}
+.tile:active{--d:0px;transition-duration:.08s}
+.button{--D:8px;display:inline-block;background:var(--dark);color:#fff;font-weight:700;padding:13px 20px;line-height:1.2}
+.button::after{background:var(--red)}
+
+/* THE CUT. Word blocks from make_block.py carry one red cover per row, which slides away and leaves the word. */
+.cover{transform:scaleX(0);transform-origin:100% 50%;transform-box:fill-box}
+.cutting .cover{animation:cut .7s var(--cut-ease) both;animation-delay:calc(var(--i)*90ms + 150ms)}
+@keyframes cut{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+@media(prefers-reduced-motion:reduce){.block,.tile{transition:none}.cutting .cover{animation:none}}
+
+/* Everything the pages add on top of block.css (the brand's own file, which is joined in front of this one). */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+body{margin:0;overflow-x:hidden}
+h1,h2,h3,p,ul,dl,dd,figure,fieldset{margin:0;padding:0;border:0}
+ul{list-style:none}
+svg,img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1.5px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--dark);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;background:var(--dark);color:#fff;padding:12px 18px;z-index:9}
+.skip:focus{left:0}
+.wrap{max-width:calc(1200px + var(--page)*2);margin-inline:auto;padding-inline:var(--page)}
+section{padding-top:clamp(84px,11vw,160px)}
+h2,.h2{font-weight:800;font-size:clamp(28px,3.3vw,44px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+h3,.h3{font-weight:800;font-size:clamp(21px,1.9vw,26px);line-height:1.2;letter-spacing:-.02em}
+.lead{font-size:clamp(19px,1.6vw,22px);line-height:1.45}
+.prose{max-width:60ch;text-wrap:pretty}
+.prose>*+*{margin-top:1.05em}
+.small{font-size:16px;color:var(--soft)}
+.go{font-weight:700}
+
+/* top of every page */
+.top{display:flex;align-items:center;gap:clamp(18px,2.4vw,34px);padding-block:22px;font-weight:600;font-size:17px}
+.top .logo{margin-right:auto;display:block}.top .logo svg{width:100px;height:auto}
+.top nav{display:flex;align-items:center;gap:inherit}
+.top nav a:not(.button){text-decoration:none;padding-block:10px}
+.top nav a:not(.button):hover,.top nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px}
+.menu{display:none}
+
+/* a page opens on one whole block, with the rest of the sentence under it */
+.open{padding-top:clamp(8px,1.6vw,22px)}
+.open .word svg{height:auto;width:min(100%,calc((100svh - var(--rest,390px))*var(--ratio)));min-width:min(100%,560px)}
+.word .tall{display:none}
+.under{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:28px clamp(36px,6vw,96px);margin-top:clamp(26px,3vw,40px);align-items:start}
+.under .prose{max-width:54ch}
+.acts{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center;margin-top:26px}
+.under .right{grid-column:2;grid-row:1/span 2}
+.under .proof{max-width:38ch}
+.who{margin-top:16px;font-weight:700}
+
+/* two columns: a heading and what it means */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(36px,6vw,96px);align-items:start}
+.split.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+
+/* what do you need to happen: one block, cut into pieces you can press */
+.pieces{margin-top:calc(var(--D)*var(--rise) + 34px)}
+.pieces .face{background:var(--dark);display:grid;gap:8px}
+.pieces a{background:var(--red);color:#fff;text-decoration:none;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px 40px;align-items:center;padding:20px clamp(20px,2.4vw,32px);font-weight:700;font-size:clamp(24px,2.05vw,28px);line-height:1.15;letter-spacing:-.02em;min-height:clamp(74px,9.6svh,96px)}
+.pieces a:hover,.pieces a:focus-visible{background:var(--dark);outline:0}
+.pieces a:focus-visible{box-shadow:inset 0 0 0 4px #fff}
+.pieces b{font-weight:800}
+.lines{border-top:1px solid var(--line);margin-top:30px}
+.lines a,.lines>li>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;align-items:baseline;padding:17px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.lines a:hover .h3,.lines a:focus-visible .h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.16em}
+
+/* pictures */
+.block .face{position:relative}
+.pic img{width:100%;height:auto}
+.pic .face.full{padding:0;border:0}
+figcaption{margin-top:16px;max-width:64ch}
+figcaption .small{margin-top:4px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,56px) var(--cut);margin-top:clamp(40px,5vw,70px)}
+.tiles .face{aspect-ratio:4/3;display:grid;place-items:center;padding:6%}
+.tiles .face img{width:100%;height:100%;object-fit:contain}
+.tiles .face.full{padding:0}
+.tiles .face.full img{object-fit:cover}
+.tiles a.name{display:block}
+.tiles figcaption .h3,figcaption .h3{display:block}
+.solo{max-width:560px}
+
+/* photographs: edge to edge, or beside the words. No words on them, no colour on them. */
+.band{margin-top:clamp(72px,9vw,130px);height:clamp(300px,52vw,760px);max-height:86svh}
+.band img,.shot img,.who-pic img{width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%)}
+.open+.band{margin-top:clamp(44px,5vw,72px)}
+.beside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(36px,6vw,96px);align-items:center}
+.beside .shot{aspect-ratio:5/6;max-height:86svh;width:100%}
+.beside.flip .shot{order:2}
+.beside+.beside{padding-top:clamp(28px,4vw,56px)}
+.whos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(34px,4vw,52px) clamp(18px,2vw,28px);margin-top:clamp(36px,4.4vw,60px)}
+.whos a{display:block;text-decoration:none}
+.who-pic{display:block;aspect-ratio:4/3}
+.whos .h3{display:block;margin-top:16px}
+.whos a:hover .h3,.whos a:focus-visible .h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.16em}
+.whos.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.whos p{margin-top:8px;max-width:44ch}
+
+/* before and after */
+.moves{display:grid;gap:38px;margin-top:34px}
+.moves dt{font-weight:700;margin-bottom:10px}
+.moves dd{display:grid;grid-template-columns:5.4em minmax(0,1fr);align-items:center;gap:0 14px;font-weight:800;font-size:clamp(24px,2.2vw,30px);line-height:1;letter-spacing:-.02em;margin-top:8px}
+.moves i{display:block;height:44px;width:var(--w);background:var(--line);min-width:3px}
+.moves dd+dd i{background:var(--red)}
+
+/* the people we help, the kinds of work */
+.rows{margin-top:clamp(34px,4vw,54px)}
+.rows>li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px clamp(36px,6vw,96px);padding:clamp(26px,3vw,40px) 0;border-top:1px solid var(--line)}
+.rows>li:last-child{border-bottom:1px solid var(--line)}
+.rows .prose>*+*{margin-top:.8em}
+.does li{padding:9px 0;border-bottom:1px solid var(--line)}
+.does li:first-child{border-top:1px solid var(--line)}
+.steps{display:grid;gap:30px;margin-top:8px}
+.steps li{max-width:60ch}
+
+/* the contact box */
+form{display:grid;gap:22px;max-width:620px}
+label{display:block;font-weight:700;margin-bottom:8px}
+label span{font-weight:400;color:var(--soft)}
+input,textarea{width:100%;font:inherit;color:inherit;background:#fff;border:2px solid var(--dark);border-radius:0;padding:13px 14px;display:block}
+textarea{min-height:140px;resize:vertical;line-height:1.45}
+input:focus-visible,textarea:focus-visible{outline-offset:0}
+.err{font-weight:700;font-size:16px}.err:not(:empty){margin-top:8px}
+[aria-invalid]{border-width:4px;padding:11px 12px}
+button.button{border:0;font:inherit;font-weight:700;line-height:1.2;cursor:pointer;justify-self:start}
+button[disabled]{opacity:.7;cursor:default}
+.note:empty{display:none}
+.sent p+p{margin-top:12px}
+
+/* bottom of every page */
+footer{background:var(--dark);color:#fff;margin-top:clamp(100px,13vw,190px);padding-block:clamp(54px,6vw,84px) 40px}
+footer .logo svg{width:min(100%,430px);height:auto}
+footer .cols{display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:space-between;gap:38px 40px;margin-top:clamp(44px,5vw,70px)}
+footer h2{font-size:17px;letter-spacing:0;line-height:1.4;font-weight:800;margin-bottom:8px}
+footer li a{display:inline-block;padding:5px 0}
+footer .last{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:clamp(44px,5vw,70px);font-size:16px}
+footer :focus-visible{outline-color:#fff}
+
+@media(max-width:860px){
+  .under,.split,.split.even,.rows>li{grid-template-columns:minmax(0,1fr)}
+  .under .right{grid-column:auto;grid-row:auto}
+  .beside{grid-template-columns:minmax(0,1fr)}.beside .shot{aspect-ratio:1}.beside.flip .shot{order:0}
+  .top{padding-block:16px;position:relative}
+  .top nav{display:none}
+  .menu{display:block}
+  .menu summary{list-style:none;cursor:pointer;background:var(--dark);color:#fff;font-weight:700;padding:13px 18px}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu ul{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:8px solid var(--dark);padding:4px 0 18px;z-index:5}
+  .menu li a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-weight:800;font-size:24px;letter-spacing:-.02em;text-decoration:none}
+  footer .cols{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch}
+}
+@media(max-width:700px){
+  .word .wide{display:none}.word .tall{display:block}
+  .open .word svg{width:100%}
+  .tiles{grid-template-columns:minmax(0,1fr)}
+  .whos{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.whos .h3{font-size:19px;margin-top:10px}.whos.two{grid-template-columns:minmax(0,1fr)}.whos.two .h3{font-size:21px}
+  .band{height:74vw}
+  .pieces a{grid-template-columns:minmax(0,1fr);padding:18px 18px 20px;min-height:0}
+  .pieces b{font-weight:500}
+  .pieces a{gap:4px}
+  .pieces .face{gap:6px}
+  .lines a{grid-template-columns:minmax(0,1fr)}
+  .moves i{height:34px}
+  .face.work{padding:4%}
+}
