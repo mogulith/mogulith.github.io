@@ -201,3 +201,8 @@ footer :focus-visible{outline-color:#fff}
   .moves i{height:34px}
   .face.work{padding:4%}
 }
+/* the opening with a photograph beside the block (same height as the block's front face) */
+.held{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--mg-cut);align-items:end}
+.held .word svg{min-width:0;width:auto;max-width:none;height:clamp(300px,calc(100svh - 430px),420px)}
+.held .shot{height:calc(clamp(300px,calc(100svh - 430px),420px)*.899);overflow:hidden}
+@media(max-width:1000px){.held{grid-template-columns:minmax(0,1fr)}.held .word svg{width:100%;height:auto}.held .shot{height:auto;aspect-ratio:5/3}}
