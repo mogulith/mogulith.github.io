@@ -255,3 +255,5 @@ footer .wrap{padding-block:60px 32px}.cols{grid-template-columns:1fr 1fr;gap:36p
 .beside{padding-top:84px}.end{margin-top:84px}.end .wrap{padding-block:76px 72px}.end .big{font-size:18.4vw!important}.study.oil .end .big{font-size:23.4vw!important}.end h2{margin-top:22px}.pair{margin-top:36px}
 .then .wrap{display:block;padding-block:40px 28px}.then b{display:block;margin:8px 0 12px;font-size:44px}.then .pic{aspect-ratio:780/760}
 }
+
+.wide.nav{margin-bottom:clamp(64px,7vw,104px)}

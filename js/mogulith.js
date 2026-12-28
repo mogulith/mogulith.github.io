@@ -48,23 +48,23 @@
     form.addEventListener('submit', async e => {
       e.preventDefault(); if (button.disabled) return;
       const said = thing.value.trim(), to = mail.value.trim(); let first;
-      if (!to) { wrong(mail, 'Add your email, so Nav can write back to you.'); first = mail; }
+      if (!to) { wrong(mail, 'Add your email, so we can write back to you.'); first = mail; }
       else if (!good(to)) { wrong(mail, 'That email doesn’t look complete. It should look like name@company.com.'); first = mail; }
-      if (!said) { wrong(thing, 'Write a line or two about it first, so Nav has something to go on.'); first = thing; }
+      if (!said) { wrong(thing, 'Write a line or two about it first, so we have something to go on.'); first = thing; }
       if (first) return first.focus();
       const from = [...new URLSearchParams(location.search)].filter(([k]) => /^utm_[a-z_]{1,30}$/i.test(k)).map(([k, v]) => `${k}: ${v.slice(0, 200)}`);
       const body = new URLSearchParams({
         [thing.name]: [said, '', `Time zone: ${Intl.DateTimeFormat().resolvedOptions().timeZone || ''}`, ...(document.referrer ? [`Came from: ${document.referrer}`] : []), ...from, `Page: ${location.origin}${location.pathname}`, `Visit: ${visit}`].join('\n'),
         [mail.name]: to, [link.name]: link.value.trim() || 'No link given'
       });
-      const was = 'Send it to Nav'; button.disabled = true; button.textContent = 'Sending…'; note.textContent = ''; let sent = false;
+      const was = 'Send it to us'; button.disabled = true; button.textContent = 'Sending…'; note.textContent = ''; let sent = false;
       // Google doesn't let a page read its answer, so "sent" means the request got through.
       for (let i = 0; i < 2 && !sent; i++) try { await fetch(form.action, { method: 'POST', mode: 'no-cors', body, keepalive: true, signal: AbortSignal.timeout(8000) }); sent = true; } catch {}
       button.disabled = false; button.textContent = was;
       if (!sent) { note.innerHTML = 'That didn’t send. Your words are still here, so check your connection and press Try again, or <a href="https://www.linkedin.com/company/mogulith">message us on LinkedIn</a>.'; button.textContent = 'Try again'; note.scrollIntoView({ block: 'center' }); return; }
       const ask = form.parentNode.querySelector('.asks'), head = $('[data-ask]', ask), say = $('.say', ask), before = [head.textContent, say.innerHTML];
-      const done = document.createElement('div'); done.className = 'sent'; head.tabIndex = -1; head.textContent = 'Thank you, it’s on its way to Nav';
-      say.innerHTML = 'Nav will write back to <b></b>. If you don’t hear from us, <a href="https://www.linkedin.com/company/mogulith">message us on LinkedIn</a>.'; $('b', say).textContent = to;
+      const done = document.createElement('div'); done.className = 'sent'; head.tabIndex = -1; head.textContent = 'Thank you, it’s on its way to us';
+      say.innerHTML = 'We’ll write back to <b></b>. If you don’t hear from us, <a href="https://www.linkedin.com/company/mogulith">message us on LinkedIn</a>.'; $('b', say).textContent = to;
       done.innerHTML = '<p>This is what you sent:</p><blockquote></blockquote><button class="btn" type="button">Change my email or add something</button>';
       $('blockquote', done).textContent = said; form.replaceWith(done); head.focus({ preventScroll: true }); if (head.getBoundingClientRect().top < bar.offsetHeight || head.getBoundingClientRect().top > innerHeight * .6) head.scrollIntoView();
       $('button', done).addEventListener('click', () => { head.textContent = before[0]; say.innerHTML = before[1]; done.replaceWith(form); thing.focus(); });
