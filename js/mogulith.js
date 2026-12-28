@@ -26,6 +26,9 @@
     const press = new IntersectionObserver(list => list.forEach(e => { if (!e.isIntersecting) return; press.unobserve(e.target); setTimeout(() => e.target.classList.add('done'), 900); }), { threshold: .7 });
     $$('.act').forEach(p => press.observe(p));
   }
+  // >> tale
+  // (nothing extra)
+  // tale <<
   // ---- the services list: the picture follows the row you point at, tab to or scroll past ----
   const rows = $$('#list>li'), shots = $$('.stay figure');
   if (rows.length) {
